@@ -223,7 +223,7 @@
       font-size: 3.2rem; text-align: center; background: #F0F9FF;
       border-radius: 16px; padding: 12px; margin-bottom: 14px; border: 2px dashed #BAE6FD;
     }
-    .question-text { font-size: 1.25rem; font-weight: 800; line-height: 1.45; margin-bottom: 18px; }
+    .question-text { font-size: 1.22rem; font-weight: 800; line-height: 1.5; margin-bottom: 18px; white-space: pre-line; }
 
     .options-list { display: flex; flex-direction: column; gap: 12px; }
     .option-btn {
@@ -286,8 +286,8 @@
       max-width: 400px; width: 100%; text-align: center;
     }
 
-    .guru-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
-    .guru-table th, .guru-table td { padding: 8px 10px; border-bottom: 1px solid #E2E8F0; text-align: left; }
+    .guru-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .guru-table th, .guru-table td { padding: 8px 8px; border-bottom: 1px solid #E2E8F0; text-align: left; }
     .guru-table th { background: #F8FAFC; font-weight: 800; }
     .teacher-footer-btn {
       margin-top: 24px; background: none; border: 1px solid #CBD5E1; color: #64748B;
@@ -382,6 +382,7 @@
 
       <h2 style="font-size: 1.4rem; margin-bottom: 12px;">📚 Pilih Mata Pelajaran:</h2>
 
+      <!-- MAPEL 1: PENDIDIKAN PANCASILA -->
       <div class="subject-card active-card">
         <div class="subject-icon" style="background: #FEE2E2;">🦅</div>
         <div class="subject-info">
@@ -394,19 +395,24 @@
         </button>
       </div>
 
+      <!-- MAPEL 2: BAHASA INDONESIA -->
+      <div class="subject-card active-card">
+        <div class="subject-icon" style="background: #DCFCE7;">📖</div>
+        <div class="subject-info">
+          <h3 class="subject-title">Bahasa Indonesia</h3>
+          <div class="subject-meta">20 Soal Pilihan Ganda • Semester 1</div>
+          <span id="status-bindo" class="status-badge status-todo">Belum Dikerjakan</span>
+        </div>
+        <button type="button" class="btn btn-green" style="width:auto; padding:12px 18px; font-size:1.05rem;" onclick="selectSubject('Bahasa Indonesia')">
+          MULAI
+        </button>
+      </div>
+
+      <!-- MAPEL 3: MATEMATIKA -->
       <div class="subject-card" style="opacity: 0.65;">
         <div class="subject-icon" style="background: #DBEAFE;">🔢</div>
         <div class="subject-info">
           <h3 class="subject-title">Matematika</h3>
-          <div class="subject-meta">Segera Hadir</div>
-          <span class="status-badge" style="background: #E2E8F0; color: #475569;">Siap Ditambahkan</span>
-        </div>
-      </div>
-
-      <div class="subject-card" style="opacity: 0.65;">
-        <div class="subject-icon" style="background: #DCFCE7;">📖</div>
-        <div class="subject-info">
-          <h3 class="subject-title">Bahasa Indonesia</h3>
           <div class="subject-meta">Segera Hadir</div>
           <span class="status-badge" style="background: #E2E8F0; color: #475569;">Siap Ditambahkan</span>
         </div>
@@ -564,6 +570,7 @@
                 <th>No</th>
                 <th>Nama Siswa</th>
                 <th>Kelas</th>
+                <th>Mapel</th>
                 <th>Mode</th>
                 <th>Benar</th>
                 <th>Nilai</th>
@@ -628,6 +635,43 @@
       { id: "PP-2-18", visual: "🗳️😊", pertanyaan: "Dalam musyawarah kelas, usulan Lani tidak terpilih sebagai keputusan bersama. Sikap Lani sebaiknya ....", pilihan: { A: "Marah dan tidak mau ikut kegiatan", B: "Menerima keputusan dengan lapang dada", C: "Memaksa teman mengikuti usulannya" }, kunci: "B", pembahasan: "Dalam musyawarah (Sila ke-4), kita harus menghargai pendapat orang lain dan menerima hasil keputusan bersama." },
       { id: "PP-2-19", visual: "🌱💧", pertanyaan: "Warga kampung bekerja bakti membersihkan selokan agar tidak banjir saat hujan. Kegiatan ini mencerminkan sila ke-....", pilihan: { A: "Satu", B: "Tiga", C: "Empat" }, kunci: "B", pembahasan: "Bekerja bakti dan bergotong royong menjaga lingkungan mempererat persatuan warga (Sila ke-3)." },
       { id: "PP-2-20", visual: "🗑️🍌", pertanyaan: "Udin melihat kulit pisang tergeletak di lantai koridor sekolah. Hal terbaik yang dilakukan Udin adalah ....", pilihan: { A: "Melompatinya agar tidak jatuh", B: "Membuangnya ke tempat sampah agar tidak ada yang terpeleset", C: "Memanggil teman untuk melihatnya" }, kunci: "B", pembahasan: "Membuang kulit pisang ke tempat sampah menjaga kebersihan sekaligus melindungi teman dari bahaya terpeleset." }
+    ];
+
+    // BANK 20 SOAL BAHASA INDONESIA KELAS 2 SD SEMESTER 1 (KURIKULUM MERDEKA)
+    const BANK_SOAL_BINDO = [
+      { id: "BI-2-01", visual: "😢💧", pertanyaan: "Saat mainan kesayangannya rusak, adik merasa ....", pilihan: { A: "Senang", B: "Sedih", C: "Bangga" }, kunci: "B", pembahasan: "Kehilangan atau rusaknya barang kesayangan menimbulkan perasaan sedih." },
+      { id: "BI-2-02", visual: "😱👻", pertanyaan: "Wajah Edo tampak pucat dan gemetar saat mendengar suara petir yang sangat keras. Edo sedang merasa ....", pilihan: { A: "Takut", B: "Marah", C: "Mengantuk" }, kunci: "A", pembahasan: "Pucat dan gemetar merupakan ekspresi saat seseorang merasa takut." },
+      { id: "BI-2-03", visual: "✍️🏙️", pertanyaan: "Penulisan huruf kapital yang tepat untuk nama orang dan kota adalah ....", pilihan: { A: "siti tinggal di kota bandung.", B: "Siti tinggal di kota Bandung.", C: "siti tinggal di kota Bandung." }, kunci: "B", pembahasan: "Huruf kapital digunakan pada awal kalimat, huruf pertama nama orang (Siti), dan nama kota (Bandung)." },
+      { id: "BI-2-04", visual: "❓🙋‍♀️", pertanyaan: "Tanda baca yang tepat untuk mengakhiri kalimat 'Di mana rumahmu...' adalah ....", pilihan: { A: "Tanda seru (!)", B: "Tanda tanya (?)", C: "Tanda titik (.)" }, kunci: "B", pembahasan: "Kalimat yang menanyakan sesuatu selalu diakhiri dengan tanda tanya (?)." },
+      { id: "BI-2-05", visual: "🚦🚶‍♂️", pertanyaan: "Saat hendak menyeberang jalan raya yang ramai, tempat paling aman adalah ....", pilihan: { A: "Trotoar", B: "Zebra cross", C: "Tengah tikungan" }, kunci: "B", pembahasan: "Zebra cross adalah jalur bergaris putih hitam di jalan raya yang khusus disediakan untuk pejalan kaki menyeberang." },
+      { id: "BI-2-06", visual: "🔴🟡🟢", pertanyaan: "Ketika lampu lalu lintas menyala berwarna merah, pengendara kendaraan harus ....", pilihan: { A: "Berhenti", B: "Berjalan cepat", C: "Bersiap-siap" }, kunci: "A", pembahasan: "Lampu merah berarti berhenti, lampu kuning berarti hati-hati, dan lampu hijau berarti jalan." },
+      { id: "BI-2-07", visual: "📖👦", pertanyaan: "Bacalah kalimat berikut:
+'Beni membaca buku cerita di perpustakaan.'
+Kata yang menunjukkan tempat pada kalimat di atas adalah ....", pilihan: { A: "Beni", B: "Buku cerita", C: "Perpustakaan" }, kunci: "C", pembahasan: "Kata keterangan tempat biasanya diawali kata 'di', yaitu 'di perpustakaan'." },
+      { id: "BI-2-08", visual: "🧩📝", pertanyaan: "Susunlah kata-kata acak berikut menjadi kalimat yang benar:
+'menyiram - Ibu - bunga - pagi hari - pada'", pilihan: { A: "Ibu menyiram bunga pada pagi hari.", B: "Bunga menyiram Ibu pada pagi hari.", C: "Pagi hari bunga Ibu pada menyiram." }, kunci: "A", pembahasan: "Susunan kalimat berpola S-P-O-K yang tepat adalah: Ibu (S) menyiram (P) bunga (O) pada pagi hari (K)." },
+      { id: "BI-2-09", visual: "🏥👨‍⚕️", pertanyaan: "Lani sedang demam tinggi. Ibu membawa Lani pergi ke .... untuk diperiksa dokter.", pilihan: { A: "Pasar", B: "Puskesmas atau rumah sakit", C: "Perpustakaan" }, kunci: "B", pembahasan: "Puskesmas atau rumah sakit adalah tempat orang sakit berobat dan diperiksa oleh dokter." },
+      { id: "BI-2-10", visual: "🍎🍌", pertanyaan: "Manakah kalimat berikut yang merupakan kalimat fakta (kenyataan)?", pilihan: { A: "Kucing bisa terbang ke bulan.", B: "Matahari terbit di sebelah timur.", C: "Semua pohon berwarna ungu." }, kunci: "B", pembahasan: "Matahari terbit di sebelah timur adalah peristiwa nyata yang benar-benar terjadi (fakta)." },
+      { id: "BI-2-11", visual: "🦄🌈", pertanyaan: "Manakah kalimat berikut yang merupakan cerita khayalan (fiksi)?", pilihan: { A: "Ikan hidup di dalam air.", B: "Kelinci itu bisa berbicara dan memakai sepatu.", C: "Siswa kelas 2 belajar membaca." }, kunci: "B", pembahasan: "Hewan yang bisa berbicara dan memakai sepatu hanya ada dalam cerita khayalan atau dongeng (fiksi)." },
+      { id: "BI-2-12", visual: "📱👀", pertanyaan: "Jika terlalu lama menatap layar gawai atau televisi dari jarak dekat, bagian tubuh yang bisa sakit adalah ....", pilihan: { A: "Mata", B: "Kaki", C: "Telinga" }, kunci: "A", pembahasan: "Menatap layar terlalu lama dan dekat membuat mata lelah, perih, dan bisa merusak kesehatan mata." },
+      { id: "BI-2-13", visual: "🗣️👂", pertanyaan: "Lawannya kata 'ramai' adalah ....", pilihan: { A: "Bising", B: "Sepi", C: "Banyak" }, kunci: "B", pembahasan: "Antonim atau lawan kata dari ramai adalah sepi atau sunyi." },
+      { id: "BI-2-14", visual: "🤝😊", pertanyaan: "Saat tidak sengaja menginjak kaki teman, kata santun yang harus diucapkan adalah ....", pilihan: { A: "Tolong", B: "Maaf", C: "Terima kasih" }, kunci: "B", pembahasan: "Kata 'maaf' diucapkan ketika kita melakukan kesalahan kepada orang lain." },
+      { id: "BI-2-15", visual: "🎁🙏", pertanyaan: "Nenek membelikan tas sekolah baru untuk Udin. Udin sebaiknya mengucapkan ....", pilihan: { A: "Permisi, Nek", B: "Terima kasih, Nek", C: "Maaf, Nek" }, kunci: "B", pembahasan: "Kata 'terima kasih' diucapkan saat kita menerima bantuan atau pemberian dari orang lain." },
+      { id: "BI-2-16", visual: "🧼👐", pertanyaan: "Perhatikan urutan cara mencuci tangan berikut:
+1. Basahi tangan dengan air.
+2. Gosok tangan dengan sabun.
+3. ....
+4. Keringkan tangan dengan handuk.
+Langkah nomor 3 yang tepat adalah ....", pilihan: { A: "Bilas tangan dengan air bersih", B: "Langsung makan kue", C: "Oleskan tanah ke tangan" }, kunci: "A", pembahasan: "Setelah menggosok tangan dengan sabun, tangan harus dibilas dengan air bersih sebelum dikeringkan." },
+      { id: "BI-2-17", visual: "🐘🐭", pertanyaan: "Perhatikan kalimat berikut:
+'Badan gajah sangat besar, sedangkan badan semut sangat ....'", pilihan: { A: "Tinggi", B: "Kecil", C: "Lebar" }, kunci: "B", pembahasan: "Lawan kata dari 'besar' yang sesuai untuk menggambarkan ukuran semut adalah 'kecil'." },
+      { id: "BI-2-18", visual: "📊🍎", pertanyaan: "Di kelas 2A, ada 10 siswa suka buah apel, 6 siswa suka pisang, dan 4 siswa suka jeruk. Buah yang paling banyak disukai siswa adalah ....", pilihan: { A: "Apel", B: "Pisang", C: "Jeruk" }, kunci: "A", pembahasan: "Jumlah penyuka apel paling banyak, yaitu 10 siswa." },
+      { id: "BI-2-19", visual: "🚫🗑️", pertanyaan: "Di taman sekolah terdapat papan bertuliskan:
+'Dilarang membuang sampah sembarangan!'
+Maksud tanda peringatan tersebut adalah ....", pilihan: { A: "Siswa boleh membuang sampah di rumput", B: "Siswa harus membuang sampah di tempat sampah", C: "Siswa dilarang masuk ke taman" }, kunci: "B", pembahasan: "Larangan membuang sampah sembarangan bertujuan agar kita membuang sampah pada tempatnya." },
+      { id: "BI-2-20", visual: "🌞🏃‍♂️", pertanyaan: "Bacalah penggalan cerita berikut:
+'Setiap pagi Dito berolahraga lari pagi bersama ayah. Tubuh Dito menjadi sehat dan kuat.'
+Mengapa tubuh Dito sehat dan kuat?", pilihan: { A: "Karena Dito suka tidur siang", B: "Karena Dito rajin berolahraga setiap pagi", C: "Karena Dito banyak makan permen" }, kunci: "B", pembahasan: "Dalam bacaan dijelaskan bahwa Dito rajin berolahraga lari pagi sehingga tubuhnya sehat dan kuat." }
     ];
 
     var state = {
@@ -736,8 +780,16 @@
       return copy;
     }
 
+    function getActiveBank() {
+      if (state.selectedSubject === 'Bahasa Indonesia') {
+        return BANK_SOAL_BINDO;
+      }
+      return BANK_SOAL_PANCASILA;
+    }
+
     function startQuiz(shuffle) {
-      state.questions = shuffle ? shuffleArray(BANK_SOAL_PANCASILA) : BANK_SOAL_PANCASILA.slice();
+      var bank = getActiveBank();
+      state.questions = shuffle ? shuffleArray(bank) : bank.slice();
       state.currentIndex = 0;
       state.userAnswers = {};
       state.lockedQuestions = {};
@@ -895,7 +947,7 @@
       var percent = Math.round((correctCount / total) * 100);
 
       var badgeIcon, badgeTitle, stars, motivation;
-      if (score >= 90) { badgeIcon = '👑'; badgeTitle = 'Bintang Emas – Hebat Sekali!'; stars = '⭐⭐⭐⭐⭐'; motivation = 'Luar biasa! Kamu menguasai materi Pendidikan Pancasila dengan sangat baik!'; }
+      if (score >= 90) { badgeIcon = '👑'; badgeTitle = 'Bintang Emas – Hebat Sekali!'; stars = '⭐⭐⭐⭐⭐'; motivation = 'Luar biasa! Kamu menguasai materi ' + state.selectedSubject + ' dengan sangat baik!'; }
       else if (score >= 80) { badgeIcon = '🥈'; badgeTitle = 'Bintang Perak – Pintar!'; stars = '⭐⭐⭐⭐'; motivation = 'Pintar sekali! Sedikit lagi menuju nilai sempurna, terus pertahankan!'; }
       else if (score >= 70) { badgeIcon = '🥉'; badgeTitle = 'Bintang Perunggu – Bagus!'; stars = '⭐⭐⭐'; motivation = 'Bagus! Ayo baca pembahasannya agar pemahamanmu semakin mantap!'; }
       else if (score >= 60) { badgeIcon = '🌟'; badgeTitle = 'Bintang Semangat – Terus Berlatih!'; stars = '⭐⭐'; motivation = 'Terus berlatih ya! Kamu pasti bisa mendapatkan nilai yang lebih tinggi!'; }
@@ -912,9 +964,12 @@
       document.getElementById('resPercent').textContent = percent + '%';
       document.getElementById('resMotivation').textContent = motivation;
 
-      var statusEl = document.getElementById('status-pancasila');
-      statusEl.textContent = 'Selesai • Nilai: ' + score;
-      statusEl.className = 'status-badge status-done';
+      var statusId = state.selectedSubject === 'Bahasa Indonesia' ? 'status-bindo' : 'status-pancasila';
+      var statusEl = document.getElementById(statusId);
+      if (statusEl) {
+        statusEl.textContent = 'Selesai • Nilai: ' + score;
+        statusEl.className = 'status-badge status-done';
+      }
 
       try {
         var records = JSON.parse(localStorage.getItem('kuis_ceria_records') || '[]');
@@ -923,6 +978,7 @@
           absen: state.student.absen,
           nama: state.student.nama,
           kelas: state.student.kelas,
+          mapel: state.selectedSubject,
           mode: state.mode === 'belajar' ? 'Belajar' : 'Tantangan',
           benar: correctCount,
           nilai: score
@@ -948,7 +1004,7 @@
           '<div style="font-weight: 800; margin-bottom: 6px; color: ' + (isCorrect ? 'var(--fresh-green-dark)' : 'var(--soft-red-dark)') + ';">' +
             (isCorrect ? '✅ Benar' : '❌ Perlu Belajar Lagi') + ' • Soal ' + (idx + 1) +
           '</div>' +
-          '<div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 8px;">' + q.visual + ' ' + q.pertanyaan + '</div>' +
+          '<div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; white-space: pre-line;">' + q.visual + ' ' + q.pertanyaan + '</div>' +
           '<div style="font-size: 0.95rem; margin-bottom: 4px;">Jawabanmu: <strong>' + (userAns ? (userAns + '. ' + q.pilihan[userAns]) : 'Tidak dijawab') + '</strong></div>' +
           '<div style="font-size: 0.95rem; color: var(--fresh-green-dark); margin-bottom: 8px;">Jawaban Benar: <strong>' + q.kunci + '. ' + q.pilihan[q.kunci] + '</strong></div>' +
           '<div style="background: #F8FAFC; padding: 10px; border-radius: 10px; font-size: 0.9rem; color: var(--text-muted);">' +
@@ -980,12 +1036,13 @@
       try { records = JSON.parse(localStorage.getItem('kuis_ceria_records') || '[]'); } catch (e) {}
       var tbody = document.getElementById('guruTableBody');
       if (records.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:16px; color:#64748B;">Belum ada data pengerjaan di perangkat ini.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:16px; color:#64748B;">Belum ada data pengerjaan di perangkat ini.</td></tr>';
       } else {
         var rows = '';
         for (var i = 0; i < records.length; i++) {
           var r = records[i];
-          rows += '<tr><td>' + r.waktu + '</td><td>' + r.absen + '</td><td><strong>' + r.nama + '</strong></td><td>' + r.kelas + '</td><td>' + r.mode + '</td><td>' + r.benar + '/20</td><td><strong>' + r.nilai + '</strong></td></tr>';
+          var mapel = r.mapel || 'Pendidikan Pancasila';
+          rows += '<tr><td>' + r.waktu + '</td><td>' + r.absen + '</td><td><strong>' + r.nama + '</strong></td><td>' + r.kelas + '</td><td>' + mapel + '</td><td>' + r.mode + '</td><td>' + r.benar + '/20</td><td><strong>' + r.nilai + '</strong></td></tr>';
         }
         tbody.innerHTML = rows;
       }
@@ -994,16 +1051,17 @@
     function downloadGuruCSV() {
       var records = [];
       try { records = JSON.parse(localStorage.getItem('kuis_ceria_records') || '[]'); } catch (e) {}
-      var csvLines = ['Waktu,NoAbsen,NamaSiswa,Kelas,Mode,Benar,Nilai'];
+      var csvLines = ['Waktu,NoAbsen,NamaSiswa,Kelas,MataPelajaran,Mode,Benar,Nilai'];
       for (var i = 0; i < records.length; i++) {
         var r = records[i];
-        csvLines.push('"' + r.waktu + '","' + r.absen + '","' + r.nama + '","' + r.kelas + '","' + r.mode + '",' + r.benar + ',' + r.nilai);
+        var mapel = r.mapel || 'Pendidikan Pancasila';
+        csvLines.push('"' + r.waktu + '","' + r.absen + '","' + r.nama + '","' + r.kelas + '","' + mapel + '","' + r.mode + '",' + r.benar + ',' + r.nilai);
       }
       var csv = csvLines.join('\n');
       var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'Rekap_Nilai_Kuis_Pancasila_Kelas2.csv';
+      a.download = 'Rekap_Nilai_Kuis_Kelas2.csv';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
