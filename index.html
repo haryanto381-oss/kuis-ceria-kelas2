@@ -3,696 +3,1352 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KUIS CERIA KELAS 2 SD - SD Tercinta</title>
+  <title>KUIS CERIA KELAS 2 SD - SDN 014 Karya Tunas Jaya</title>
   <style>
     :root {
-      --bg-gradient: linear-gradient(135deg, #E0F4FF 0%, #FFF8E7 50%, #E8F9FD 100%);
-      --primary-blue: #2563EB;
-      --primary-blue-dark: #1D4ED8;
-      --sunny-yellow: #FACC15;
-      --sunny-yellow-dark: #EAB308;
-      --fresh-green: #22C55E;
-      --fresh-green-dark: #16A34A;
-      --warm-orange: #FB923C;
-      --warm-orange-dark: #EA580C;
-      --soft-red: #F87171;
-      --soft-red-dark: #DC2626;
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --secondary: #FACC15;
+      --secondary-dark: #EAB308;
+      --green: #22C55E;
+      --green-dark: #16A34A;
+      --red: #EF4444;
+      --red-dark: #DC2626;
+      --orange: #FB923C;
+      --bg-sky: #E0F2FE;
+      --bg-cream: #FEFCE8;
       --text-dark: #1E293B;
       --text-muted: #475569;
       --card-bg: #FFFFFF;
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --shadow-card: 0 10px 25px rgba(37, 99, 235, 0.10);
-      --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.18);
+      --shadow: 0 10px 25px rgba(30, 41, 59, 0.12);
+      --radius-lg: 24px;
+      --radius-md: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg-gradient);
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #BAE6FD 0%, #E0F2FE 50%, #FEF9C3 100%);
       color: var(--text-dark);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 12px;
       overflow-x: hidden;
-      padding-bottom: 30px;
-    }
-
-    h1, h2, h3, .font-fun { font-weight: 800; letter-spacing: 0.3px; }
-
-    .top-bar {
-      width: 100%;
-      max-width: 720px;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 10;
-    }
-
-    .school-badge {
-      background: rgba(255, 255, 255, 0.92);
-      padding: 6px 14px;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--primary-blue);
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-    }
-
-    .sound-btn {
-      background: #FFFFFF;
-      border: 2px solid #CBD5E1;
-      border-radius: 50px;
-      padding: 6px 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--text-dark);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
     }
 
     .app-container {
       width: 100%;
       max-width: 680px;
-      padding: 8px 16px;
-      flex: 1;
+      min-height: calc(100vh - 24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      z-index: 2;
     }
 
-    .screen { display: none; }
-    .screen.active { display: block; }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 10px 16px;
+      border-radius: 50px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      margin-bottom: 12px;
+      border: 2px solid #93C5FD;
+    }
+
+    .school-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      background: #EFF6FF;
+      border: 2px solid #BFDBFE;
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 50px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
 
     .card {
       background: var(--card-bg);
-      border-radius: var(--radius-xl);
-      padding: 24px 20px;
-      box-shadow: var(--shadow-card);
-      border: 3px solid #E2E8F0;
-      margin-bottom: 16px;
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow);
+      border: 3px solid #93C5FD;
+      animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    .btn {
-      display: inline-flex;
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .hero-banner {
+      text-align: center;
+      background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+      color: #FFFFFF;
+      padding: 24px 16px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 5px solid #1D4ED8;
+    }
+
+    .hero-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 6px;
+      display: inline-block;
+      animation: bounce 2s infinite ease-in-out;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hero-title {
+      font-size: 1.75rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #FEF08A;
+    }
+
+    .hero-meta {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      background: rgba(255, 255, 255, 0.18);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
+      color: #FFFFFF;
+      border: none;
+      border-bottom: 5px solid #15803D;
+      font-size: 1.25rem;
+      font-weight: 900;
+      padding: 16px 20px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      width: 100%;
-      padding: 16px 24px;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #FFFFFF;
-      border: none;
-      border-radius: var(--radius-lg);
-      cursor: pointer;
-      box-shadow: var(--shadow-btn);
-      text-align: center;
+      box-shadow: 0 6px 15px rgba(22, 163, 74, 0.3);
+      transition: transform 0.12s ease;
     }
 
-    .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
-    .btn-green { background: var(--fresh-green); border-bottom: 4px solid var(--fresh-green-dark); }
-    .btn-blue { background: var(--primary-blue); border-bottom: 4px solid var(--primary-blue-dark); }
-    .btn-orange { background: var(--warm-orange); border-bottom: 4px solid var(--warm-orange-dark); }
-    .btn-yellow { background: var(--sunny-yellow); color: var(--text-dark); border-bottom: 4px solid var(--sunny-yellow-dark); }
+    .btn-primary:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: linear-gradient(180deg, #FACC15 0%, #EAB308 100%);
+      color: #1E293B;
+      border: none;
+      border-bottom: 4px solid #CA8A04;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s ease;
+    }
+
+    .btn-secondary:active {
+      transform: translateY(2px);
+    }
+
     .btn-outline {
+      width: 100%;
       background: #F8FAFC;
       color: var(--text-dark);
       border: 2px solid #CBD5E1;
       border-bottom: 4px solid #94A3B8;
-      font-size: 1rem;
-      padding: 12px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .welcome-hero { text-align: center; padding: 28px 20px; }
-    .mascot-box {
-      width: 120px; height: 120px; margin: 0 auto 16px;
-      background: #FEF9C3; border-radius: 50%; border: 5px solid var(--sunny-yellow);
-      display: flex; align-items: center; justify-content: center; font-size: 4rem;
+    .btn-outline:active {
+      transform: translateY(2px);
     }
 
-    .app-title { font-size: 1.9rem; color: var(--primary-blue); line-height: 1.2; margin-bottom: 6px; }
-    .app-subtitle { font-size: 1.05rem; font-weight: 800; color: var(--warm-orange-dark); margin-bottom: 14px; }
-    .tagline-pill {
-      display: inline-block; background: #DBEAFE; color: var(--primary-blue-dark);
-      padding: 8px 18px; border-radius: 50px; font-weight: 800;
-      font-size: 1.1rem; margin-bottom: 20px;
-    }
-    .meta-info {
-      background: #F8FAFC; border-radius: 14px; padding: 12px;
-      font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .form-group { margin-bottom: 16px; }
-    .form-label { display: block; font-weight: 800; font-size: 1.05rem; margin-bottom: 6px; }
+    .form-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
     .form-input {
-      width: 100%; padding: 14px 16px;
-      font-size: 1.1rem; font-weight: 700; border: 3px solid #CBD5E1;
-      border-radius: 14px; outline: none;
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 3px solid #93C5FD;
+      border-radius: 14px;
+      background: #F8FAFC;
+      color: var(--text-dark);
+      outline: none;
     }
-    .form-input:focus { border-color: var(--primary-blue); }
 
-    .student-banner {
-      background: linear-gradient(135deg, #2563EB, #3B82F6); color: white;
-      border-radius: var(--radius-lg); padding: 14px 18px; margin-bottom: 16px;
-      display: flex; align-items: center; justify-content: space-between;
+    .form-input:focus {
+      border-color: var(--primary);
+      background: #FFFFFF;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mode-card {
+      border: 3px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      background: #F8FAFC;
+      transition: all 0.2s ease;
+    }
+
+    .mode-card.selected {
+      border-color: var(--primary);
+      background: #EFF6FF;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
+      transform: translateY(-2px);
+    }
+
+    .mode-icon {
+      font-size: 1.8rem;
+      margin-bottom: 4px;
+    }
+
+    .mode-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--text-dark);
+    }
+
+    .mode-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
     }
 
     .subject-card {
-      background: #FFFFFF; border: 3px solid #E2E8F0; border-radius: var(--radius-xl);
-      padding: 18px; margin-bottom: 14px; display: flex; align-items: center; gap: 16px;
+      border: 3px solid #CBD5E1;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      background: #FFFFFF;
+      transition: all 0.18s ease;
+      text-align: left;
     }
-    .subject-card.active-card { border-color: var(--sunny-yellow); background: linear-gradient(to right, #FFFFFF, #FEFCE8); }
+
+    .subject-card.selected {
+      border-color: #22C55E;
+      background: #F0FDF4;
+      box-shadow: 0 5px 14px rgba(34, 197, 94, 0.2);
+    }
+
     .subject-icon {
-      width: 64px; height: 64px; border-radius: 18px;
-      display: flex; align-items: center; justify-content: center; font-size: 2.2rem; flex-shrink: 0;
-    }
-    .subject-info { flex: 1; }
-    .subject-title { font-size: 1.15rem; margin-bottom: 4px; }
-    .subject-meta { font-size: 0.88rem; color: var(--text-muted); font-weight: 700; margin-bottom: 6px; }
-    .status-badge { display: inline-block; padding: 4px 10px; border-radius: 50px; font-size: 0.78rem; font-weight: 800; }
-    .status-todo { background: #FEF3C7; color: #B45309; }
-    .status-done { background: #DCFCE7; color: #15803D; }
-
-    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
-    .mode-option {
-      border: 3px solid #CBD5E1; border-radius: 18px; padding: 14px 10px;
-      text-align: center; cursor: pointer; background: #F8FAFC;
-    }
-    .mode-option.selected { border-color: var(--primary-blue); background: #EFF6FF; }
-
-    .rule-item {
-      display: flex; align-items: center; gap: 12px; background: #F8FAFC;
-      padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; font-size: 1rem; font-weight: 700;
+      font-size: 2.2rem;
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .quiz-header {
-      background: #FFFFFF; border-radius: var(--radius-lg); padding: 14px 16px;
-      margin-bottom: 14px; border: 2px solid #E2E8F0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .quiz-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-weight: 800; }
-    .q-counter { background: var(--primary-blue); color: white; padding: 5px 14px; border-radius: 50px; }
-    .q-score-pill { background: #FEF08A; color: #854D0E; padding: 5px 14px; border-radius: 50px; }
-    .progress-track { width: 100%; height: 12px; background: #E2E8F0; border-radius: 50px; overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--fresh-green); width: 5%; transition: width 0.3s; }
 
-    .nav-dots-toggle {
-      background: none; border: none; color: var(--primary-blue);
-      font-weight: 800; font-size: 0.9rem; margin-top: 8px; cursor: pointer;
+    .badge-pill {
+      background: #DBEAFE;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 50px;
     }
-    .question-grid-map {
-      display: none; grid-template-columns: repeat(10, 1fr); gap: 6px;
-      margin-top: 10px; padding-top: 10px; border-top: 2px dashed #E2E8F0;
-    }
-    .question-grid-map.open { display: grid; }
-    .q-dot {
-      aspect-ratio: 1; border-radius: 8px; border: 2px solid #CBD5E1; background: #F8FAFC;
-      font-weight: 800; font-size: 0.85rem; cursor: pointer;
-    }
-    .q-dot.answered { background: #DBEAFE; border-color: var(--primary-blue); color: var(--primary-blue-dark); }
-    .q-dot.current { background: var(--sunny-yellow); border-color: var(--warm-orange-dark); }
 
-    .question-card {
-      background: #FFFFFF; border-radius: var(--radius-xl); padding: 22px 18px;
-      box-shadow: var(--shadow-card); border: 3px solid #DBEAFE; margin-bottom: 14px;
+    .score-pill {
+      background: #FEF08A;
+      color: #854D0E;
+      font-weight: 900;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 50px;
+      border: 2px solid #FACC15;
     }
-    .question-visual {
-      font-size: 3.2rem; text-align: center; background: #F0F9FF;
-      border-radius: 16px; padding: 12px; margin-bottom: 14px; border: 2px dashed #BAE6FD;
-    }
-    .question-text { font-size: 1.22rem; font-weight: 800; line-height: 1.5; margin-bottom: 18px; white-space: pre-line; }
 
-    .options-list { display: flex; flex-direction: column; gap: 12px; }
+    .progress-track {
+      width: 100%;
+      height: 14px;
+      background: #E2E8F0;
+      border-radius: 50px;
+      overflow: hidden;
+      border: 2px solid #CBD5E1;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, #22C55E, #4ADE80);
+      border-radius: 50px;
+      transition: width 0.35s ease;
+    }
+
+    .question-box {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 18px 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #0F172A;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .option-btn {
-      display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
-      background: #F8FAFC; border: 3px solid #CBD5E1; border-bottom-width: 5px;
-      border-radius: 18px; padding: 14px 16px;
-      font-size: 1.1rem; font-weight: 800; color: var(--text-dark); cursor: pointer;
+      width: 100%;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      border-bottom-width: 5px;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.15s ease;
     }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #EFF6FF;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
     .option-letter {
-      width: 40px; height: 40px; border-radius: 12px; background: #E2E8F0;
-      font-weight: 800; font-size: 1.15rem;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      color: var(--primary-dark);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid #BFDBFE;
     }
-    .option-btn.selected { background: #EFF6FF; border-color: var(--primary-blue); }
-    .option-btn.selected .option-letter { background: var(--primary-blue); color: #FFFFFF; }
-    .option-btn.correct-reveal { background: #DCFCE7; border-color: var(--fresh-green); }
-    .option-btn.correct-reveal .option-letter { background: var(--fresh-green); color: #FFFFFF; }
-    .option-btn.wrong-reveal { background: #FEE2E2; border-color: var(--soft-red); }
-    .option-btn.wrong-reveal .option-letter { background: var(--soft-red); color: #FFFFFF; }
 
-    .feedback-box { display: none; margin-top: 16px; padding: 16px; border-radius: 18px; }
-    .feedback-box.correct { background: #DCFCE7; border: 3px solid var(--fresh-green); color: #14532D; }
-    .feedback-box.wrong { background: #FEF3C7; border: 3px solid var(--warm-orange); color: #78350F; }
-    .feedback-title { font-weight: 800; font-size: 1.15rem; margin-bottom: 6px; }
-    .feedback-desc { font-size: 1rem; font-weight: 700; line-height: 1.45; }
-
-    .quiz-nav-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin-top: 8px; }
-
-    .result-card { text-align: center; padding: 26px 20px; }
-    .badge-display { font-size: 4.2rem; margin-bottom: 8px; }
-    .stars-row { font-size: 2.2rem; letter-spacing: 5px; margin: 8px 0 14px; }
-    .score-circle {
-      width: 130px; height: 130px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--sunny-yellow), #FDE047);
-      border: 6px solid #FFFFFF; box-shadow: 0 8px 20px rgba(234, 179, 8, 0.35);
-      margin: 0 auto 16px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    .option-btn.selected-neutral {
+      border-color: var(--primary);
+      background: #DBEAFE;
     }
-    .score-number { font-weight: 900; font-size: 2.8rem; line-height: 1; }
-    .score-label { font-size: 0.85rem; font-weight: 800; color: #854D0E; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
-    .stat-box { background: #F8FAFC; border: 2px solid #E2E8F0; border-radius: 14px; padding: 10px 6px; }
-    .stat-val { font-weight: 900; font-size: 1.4rem; }
-    .stat-lbl { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); }
+    .option-btn.correct {
+      border-color: var(--green-dark);
+      background: #DCFCE7;
+      color: #14532D;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--green);
+      color: #FFFFFF;
+      border-color: var(--green-dark);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--red-dark);
+      background: #FEE2E2;
+      color: #7F1D1D;
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red-dark);
+    }
+
+    .feedback-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      display: none;
+      animation: popIn 0.25s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.is-correct {
+      background: #DCFCE7;
+      border: 2px solid #22C55E;
+      color: #14532D;
+    }
+
+    .feedback-box.is-wrong {
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #78350F;
+    }
+
+    .result-hero {
+      text-align: center;
+      padding: 16px;
+      background: linear-gradient(135deg, #FEF9C3 0%, #DBEAFE 100%);
+      border-radius: 20px;
+      border: 3px solid #FACC15;
+    }
+
+    .stars-row {
+      font-size: 2.2rem;
+      letter-spacing: 4px;
+      margin: 6px 0;
+    }
+
+    .final-score-big {
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.1;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 10px 6px;
+      border: 2px solid #E2E8F0;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .stat-lbl {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
 
     .review-item {
-      background: #FFFFFF; border-radius: 18px; padding: 16px; margin-bottom: 12px;
-      border-left: 6px solid #CBD5E1; box-shadow: 0 4px 10px rgba(0,0,0,0.04);
-    }
-    .review-item.is-correct { border-left-color: var(--fresh-green); }
-    .review-item.is-wrong { border-left-color: var(--soft-red); }
-
-    .modal-overlay {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
-      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
-    }
-    .modal-overlay.open { display: flex; }
-    .modal-box {
-      background: #FFFFFF; border-radius: var(--radius-xl); padding: 24px;
-      max-width: 400px; width: 100%; text-align: center;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 12px;
+      background: #F8FAFC;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .guru-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    .guru-table th, .guru-table td { padding: 8px 8px; border-bottom: 1px solid #E2E8F0; text-align: left; }
-    .guru-table th { background: #F8FAFC; font-weight: 800; }
-    .teacher-footer-btn {
-      margin-top: 24px; background: none; border: 1px solid #CBD5E1; color: #64748B;
-      padding: 6px 14px; border-radius: 50px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    .review-item.rev-ok {
+      border-left: 6px solid var(--green);
+    }
+
+    .review-item.rev-no {
+      border-left: 6px solid var(--red);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: #FFFFFF;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #E2E8F0;
+      text-align: left;
+    }
+
+    th {
+      background: #EFF6FF;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 14px 8px 6px;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .error-msg {
+      color: var(--red-dark);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: none;
     }
   </style>
 </head>
 <body>
-
-  <div class="top-bar">
-    <div class="school-badge">🏫 SD Tercinta</div>
-    <button type="button" class="sound-btn" onclick="toggleSound()">
-      <span id="soundIcon">🔊</span> <span id="soundText">Suara Hidup</span>
-    </button>
-  </div>
+  <canvas id="confettiCanvas"></canvas>
 
   <div class="app-container">
-
-    <!-- 1. HALAMAN PEMBUKA -->
-    <section id="screen-welcome" class="screen active">
-      <div class="card welcome-hero">
-        <div class="mascot-box">🦁📚</div>
-        <h1 class="app-title">KUIS CERIA KELAS 2 SD</h1>
-        <div class="app-subtitle">Latihan ASAS 1 • Kurikulum Merdeka (Fase A)</div>
-        <div class="tagline-pill">✨ Ayo Belajar Sambil Bermain! ✨</div>
-        <div class="meta-info">
-          <strong>SD Tercinta</strong><br>
-          Semester 1 (Ganjil) • Tahun Pelajaran 2026/2027<br>
-          Pengelola: Haryanto, S.Pd.
-        </div>
-        <button type="button" class="btn btn-green" onclick="goToScreen('screen-identity')">
-          🚀 MULAI BERMAIN
-        </button>
-
-        <div>
-          <button type="button" class="teacher-footer-btn" onclick="openGuruLogin()">🔒 Mode Guru</button>
-        </div>
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="school-badge">
+        <span>🏫</span>
+        <span>SDN 014 Karya Tunas Jaya</span>
       </div>
-    </section>
-
-    <!-- 2. IDENTITAS SISWA -->
-    <section id="screen-identity" class="screen">
-      <div class="card">
-        <h2 style="font-size: 1.6rem; color: var(--primary-blue); margin-bottom: 6px; text-align: center;">
-          👋 Kenalan Dulu Yuk!
-        </h2>
-        <p style="text-align: center; color: var(--text-muted); font-weight: 700; margin-bottom: 18px;">
-          Isi datamu sebelum memilih kuis ya!
-        </p>
-
-        <div class="form-group">
-          <label class="form-label" for="inputNama">Nama Lengkap</label>
-          <input type="text" id="inputNama" class="form-input" placeholder="Contoh: Budi Santoso" autocomplete="off">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="inputAbsen">Nomor Absen / Peserta</label>
-          <input type="number" id="inputAbsen" class="form-input" placeholder="Contoh: 12" min="1" max="99">
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="inputKelas">Kelas</label>
-          <select id="inputKelas" class="form-input">
-            <option value="2A">Kelas 2A</option>
-            <option value="2B">Kelas 2B</option>
-            <option value="2C">Kelas 2C</option>
-            <option value="2">Kelas 2</option>
-          </select>
-        </div>
-
-        <div id="identityError" style="color: var(--soft-red-dark); font-weight: 800; display: none; margin-bottom: 12px; text-align: center;">
-          ⚠️ Nama lengkap dan nomor absen wajib diisi ya!
-        </div>
-
-        <button type="button" class="btn btn-blue" onclick="saveIdentity()">
-          LANJUTKAN ➡️
+      <div class="top-controls">
+        <button type="button" class="icon-btn" id="btnSoundToggle" onclick="toggleSound()" title="Suara Efek">
+          🔊 <span id="soundLabel">Suara</span>
+        </button>
+        <button type="button" class="icon-btn" onclick="openTeacherGate()" title="Rekap Nilai Guru">
+          👩‍🏫 <span>Guru</span>
         </button>
       </div>
-    </section>
+    </div>
 
-    <!-- 3. MENU PILIHAN MATA PELAJARAN -->
-    <section id="screen-subjects" class="screen">
-      <div class="student-banner">
-        <div>
-          <div style="font-size: 0.85rem; opacity: 0.9;">Halo, Juara Cilik!</div>
-          <div class="font-fun" style="font-size: 1.2rem;" id="bannerStudentName">Siswa Kelas 2</div>
-        </div>
-        <button type="button" onclick="goToScreen('screen-identity')" style="background: rgba(255,255,255,0.2); border: none; color: white; padding: 6px 12px; border-radius: 10px; font-weight: 800; cursor: pointer;">
-          ✏️ Ubah
-        </button>
+    <!-- SCREEN 1: WELCOME -->
+    <div id="screenWelcome" class="screen active card">
+      <div class="hero-banner">
+        <div class="hero-emoji">🦁📚✨</div>
+        <h1 class="hero-title">KUIS CERIA KELAS 2 SD</h1>
+        <div class="hero-subtitle">Siap Menghadapi ASAS 1 dengan Gembira!</div>
+        <div class="hero-meta">Kurikulum Merdeka (Fase A) • Semester 1</div>
       </div>
 
-      <h2 style="font-size: 1.4rem; margin-bottom: 12px;">📚 Pilih Mata Pelajaran:</h2>
-
-      <!-- MAPEL 1: PENDIDIKAN PANCASILA -->
-      <div class="subject-card active-card">
-        <div class="subject-icon" style="background: #FEE2E2;">🦅</div>
-        <div class="subject-info">
-          <h3 class="subject-title">Pendidikan Pancasila</h3>
-          <div class="subject-meta">20 Soal Pilihan Ganda • Semester 1</div>
-          <span id="status-pancasila" class="status-badge status-todo">Belum Dikerjakan</span>
-        </div>
-        <button type="button" class="btn btn-orange" style="width:auto; padding:12px 18px; font-size:1.05rem;" onclick="selectSubject('Pendidikan Pancasila')">
-          MULAI
-        </button>
+      <div style="background:#FEFCE8; border:2px dashed #FACC15; border-radius:16px; padding:14px; font-size:0.92rem; line-height:1.5; color:#713F12; font-weight:700; text-align:center;">
+        Halo anak-anak hebat Kelas 2! 🌟<br>
+        Ayo berlatih soal <strong>Pendidikan Pancasila</strong>, <strong>Bahasa Indonesia</strong>, dan <strong>Matematika</strong> sambil mengumpulkan bintang!
       </div>
 
-      <!-- MAPEL 2: BAHASA INDONESIA -->
-      <div class="subject-card active-card">
-        <div class="subject-icon" style="background: #DCFCE7;">📖</div>
-        <div class="subject-info">
-          <h3 class="subject-title">Bahasa Indonesia</h3>
-          <div class="subject-meta">20 Soal Pilihan Ganda • Semester 1</div>
-          <span id="status-bindo" class="status-badge status-todo">Belum Dikerjakan</span>
-        </div>
-        <button type="button" class="btn btn-green" style="width:auto; padding:12px 18px; font-size:1.05rem;" onclick="selectSubject('Bahasa Indonesia')">
-          MULAI
-        </button>
+      <button type="button" class="btn-primary" onclick="goToSetup()">
+        <span>🚀</span>
+        <span>MULAI BERMAIN</span>
+      </button>
+    </div>
+
+    <!-- SCREEN 2: SETUP SISWA & MAPEL -->
+    <div id="screenSetup" class="screen card">
+      <h2 style="font-size:1.3rem; font-weight:900; color:var(--primary-dark); text-align:center;">
+        📝 Isi Data Dulu Yuk!
+      </h2>
+
+      <div class="form-group">
+        <label class="form-label" for="inputStudentName">1. Nama Lengkap Kamu:</label>
+        <input type="text" id="inputStudentName" class="form-input" placeholder="Contoh: Budi Santoso" maxlength="40" />
+        <span id="nameError" class="error-msg">⚠️ Yuk tulis namamu dulu sebelum mulai!</span>
       </div>
 
-      <!-- MAPEL 3: MATEMATIKA -->
-      <div class="subject-card" style="opacity: 0.65;">
-        <div class="subject-icon" style="background: #DBEAFE;">🔢</div>
-        <div class="subject-info">
-          <h3 class="subject-title">Matematika</h3>
-          <div class="subject-meta">Segera Hadir</div>
-          <span class="status-badge" style="background: #E2E8F0; color: #475569;">Siap Ditambahkan</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. HALAMAN PETUNJUK PERMAINAN -->
-    <section id="screen-instructions" class="screen">
-      <div class="card">
-        <h2 style="font-size: 1.55rem; color: var(--primary-blue); text-align: center; margin-bottom: 4px;">
-          🎯 Petunjuk Bermain
-        </h2>
-        <p style="text-align: center; font-weight: 800; color: var(--warm-orange-dark); margin-bottom: 14px;" id="instSubjectTitle">
-          Pendidikan Pancasila
-        </p>
-
-        <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 6px;">
-          Pilih Mode Bermain:
-        </div>
+      <div class="form-group">
+        <label class="form-label">2. Pilih Mode Bermain:</label>
         <div class="mode-grid">
-          <div class="mode-option selected" id="modeBelajarCard" onclick="chooseMode('belajar')">
-            <div style="font-size: 2rem; margin-bottom: 4px;">💡</div>
-            <div class="font-fun" style="font-size: 1.05rem; color: var(--primary-blue);">Mode Belajar</div>
-            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Langsung tahu benar/salah & penjelasan</div>
+          <div class="mode-card selected" id="modeBelajar" onclick="selectMode('belajar')">
+            <div class="mode-icon">💡</div>
+            <div class="mode-title">Mode Belajar</div>
+            <div class="mode-desc">Langsung tahu benar/salah & penjelasannya</div>
           </div>
-          <div class="mode-option" id="modeTantanganCard" onclick="chooseMode('tantangan')">
-            <div style="font-size: 2rem; margin-bottom: 4px;">🏆</div>
-            <div class="font-fun" style="font-size: 1.05rem; color: var(--warm-orange-dark);">Mode Tantangan</div>
-            <div style="font-size: 0.82rem; font-weight: 700; color: var(--text-muted);">Uji kemampuan! Nilai muncul di akhir</div>
+          <div class="mode-card" id="modeTantangan" onclick="selectMode('tantangan')">
+            <div class="mode-icon">🏆</div>
+            <div class="mode-title">Mode Tantangan</div>
+            <div class="mode-desc">Seperti ujian asli, skor muncul di akhir</div>
           </div>
-        </div>
-
-        <div class="rule-item"><span>📝</span> Ada <strong>20 pertanyaan</strong> seru.</div>
-        <div class="rule-item"><span>👆</span> Pilih satu jawaban paling benar (<strong>A, B, atau C</strong>).</div>
-        <div class="rule-item"><span>⭐</span> Setiap jawaban benar mendapat <strong>5 poin</strong>.</div>
-        <div class="rule-item"><span>🛡️</span> Jawaban salah <strong>tidak mengurangi poin</strong>.</div>
-
-        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px; margin-top: 18px;">
-          <button type="button" class="btn btn-outline" onclick="goToScreen('screen-subjects')">⬅️ Kembali</button>
-          <button type="button" class="btn btn-green" onclick="startQuiz(false)">🎮 MULAI KUIS</button>
         </div>
       </div>
-    </section>
 
-    <!-- 5. HALAMAN KUIS INTERAKTIF -->
-    <section id="screen-quiz" class="screen">
+      <div class="form-group">
+        <label class="form-label">3. Pilih Mata Pelajaran (20 Soal):</label>
+        <div class="subject-grid">
+          <div class="subject-card selected" id="subPancasila" onclick="selectSubject('pancasila')">
+            <div class="subject-icon" style="background:#FEE2E2;">🦅</div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">Pendidikan Pancasila</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Simbol Garuda, Sila Pancasila & Aturan (20 Soal)</div>
+            </div>
+          </div>
+
+          <div class="subject-card" id="subIndonesia" onclick="selectSubject('indonesia')">
+            <div class="subject-icon" style="background:#DBEAFE;">📖</div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">Bahasa Indonesia</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Perasaan, Kalimat Tanya, Huruf Kapital & Cerita (20 Soal)</div>
+            </div>
+          </div>
+
+          <div class="subject-card" id="subMatematika" onclick="selectSubject('matematika')">
+            <div class="subject-icon" style="background:#DCFCE7;">🔢</div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">Matematika</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Bilangan 100, Tambah Kurang, Bangun & Ukur (20 Soal)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="startQuiz()">
+        <span>🎮</span>
+        <span>KERJAKAN SOAL SEKARANG!</span>
+      </button>
+
+      <button type="button" class="btn-outline" onclick="showScreen('screenWelcome')">
+        ⬅️ Kembali ke Awal
+      </button>
+    </div>
+
+    <!-- SCREEN 3: QUIZ ENGINE -->
+    <div id="screenQuiz" class="screen card">
       <div class="quiz-header">
-        <div class="quiz-top-row">
-          <span class="q-counter" id="quizCounter">Soal 1 / 20</span>
-          <span class="q-score-pill" id="quizModeBadge">💡 Mode Belajar</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <button type="button" class="nav-dots-toggle" onclick="toggleQuestionMap()">
-          🗺️ Daftar Nomor Soal (<span id="answeredCountText">0</span>/20 dijawab) ▾
+        <span class="badge-pill" id="quizSubjectBadge">🦅 Pendidikan Pancasila</span>
+        <span class="badge-pill" id="quizProgressText">Soal 1 / 20</span>
+        <span class="score-pill" id="quizScoreBadge">⭐ Skor: 0</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="quizProgressBar"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:0.82rem; font-weight:800; color:var(--text-muted);" id="quizStudentTag">👤 Siswa</span>
+        <button type="button" class="icon-btn" onclick="speakCurrentQuestion()" title="Bacakan Soal">
+          🗣️ <span>Bacakan Soal</span>
         </button>
-        <div class="question-grid-map" id="questionGridMap"></div>
       </div>
 
-      <div class="question-card">
-        <div class="question-visual" id="questionVisual">🦅</div>
-        <div class="question-text" id="questionText">Memuat pertanyaan...</div>
-        <div class="options-list" id="optionsList"></div>
-
-        <div class="feedback-box" id="feedbackBox">
-          <div class="feedback-title" id="feedbackTitle"></div>
-          <div class="feedback-desc" id="feedbackDesc"></div>
-        </div>
+      <div class="question-box" id="questionText">
+        Memuat pertanyaan...
       </div>
 
-      <div class="quiz-nav-row">
-        <button type="button" class="btn btn-outline" id="btnPrev" onclick="prevQuestion()">⬅️ Sebelumnya</button>
-        <button type="button" class="btn btn-blue" id="btnNext" onclick="nextQuestion()">Berikutnya ➡️</button>
-      </div>
-    </section>
+      <div class="options-list" id="optionsContainer"></div>
 
-    <!-- 8. HALAMAN HASIL KUIS -->
-    <section id="screen-result" class="screen">
-      <div class="card result-card">
-        <div class="badge-display" id="resBadgeIcon">🏆</div>
-        <h2 class="font-fun" style="font-size: 1.65rem; color: var(--primary-blue);" id="resBadgeTitle">
-          Bintang Emas – Hebat Sekali!
-        </h2>
-        <div class="stars-row" id="resStars">⭐⭐⭐⭐⭐</div>
+      <div class="feedback-box" id="feedbackBox"></div>
 
-        <div class="score-circle">
-          <div class="score-number" id="resScore">100</div>
-          <div class="score-label">NILAI AKHIR</div>
-        </div>
+      <button type="button" class="btn-primary" id="btnNextQuestion" style="display:none;" onclick="nextQuestion()">
+        <span>SOAL BERIKUTNYA</span>
+        <span>➡️</span>
+      </button>
+    </div>
 
-        <p style="font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;" id="resStudentInfo"></p>
-        <p style="font-size: 0.95rem; font-weight: 700; color: var(--text-muted); margin-bottom: 14px;" id="resSubjectInfo"></p>
+    <!-- SCREEN 4: RESULT -->
+    <div id="screenResult" class="screen card">
+      <div class="result-hero">
+        <div style="font-size:3.2rem;" id="resultTrophy">🏆</div>
+        <h2 style="font-size:1.35rem; font-weight:900; color:var(--text-dark);" id="resultPredicate">Bintang Emas – Hebat Sekali!</h2>
+        <div class="stars-row" id="resultStars">⭐⭐⭐⭐⭐</div>
+        <div style="font-size:0.9rem; font-weight:800; color:var(--text-muted);" id="resultStudentInfo">Budi • Pendidikan Pancasila</div>
+        <div class="final-score-big" id="resultScoreNumber">100</div>
+        <div style="font-size:0.82rem; font-weight:800; color:var(--primary-dark);">NILAI AKHIR (SKALA 100)</div>
 
         <div class="stats-grid">
           <div class="stat-box">
-            <div class="stat-val" style="color: var(--fresh-green-dark);" id="resCorrect">0</div>
-            <div class="stat-lbl">Benar</div>
+            <div class="stat-val" style="color:var(--green-dark);" id="statCorrect">20</div>
+            <div class="stat-lbl">✅ Benar</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val" style="color: var(--soft-red-dark);" id="resWrong">0</div>
-            <div class="stat-lbl">Salah</div>
+            <div class="stat-val" style="color:var(--red-dark);" id="statWrong">0</div>
+            <div class="stat-lbl">❌ Salah</div>
           </div>
           <div class="stat-box">
-            <div class="stat-val" style="color: var(--primary-blue);" id="resPercent">0%</div>
-            <div class="stat-lbl">Keberhasilan</div>
+            <div class="stat-val" style="color:var(--primary-dark);" id="statDuration">01:30</div>
+            <div class="stat-lbl">⏱️ Waktu</div>
           </div>
-        </div>
-
-        <div style="background: #EFF6FF; border-radius: 16px; padding: 14px; font-weight: 800; color: var(--primary-blue-dark); margin-bottom: 18px;" id="resMotivation"></div>
-
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-          <button type="button" class="btn btn-yellow" onclick="showReview()">📖 LIHAT PEMBAHASAN</button>
-          <button type="button" class="btn btn-green" onclick="retryQuiz()">🔄 COBA LAGI (ACAK SOAL)</button>
-          <button type="button" class="btn btn-outline" onclick="goToScreen('screen-subjects')">📚 PILIH MATA PELAJARAN LAIN</button>
         </div>
       </div>
-    </section>
 
-    <!-- 9. PEMBAHASAN SOAL -->
-    <section id="screen-review" class="screen">
-      <div class="card" style="padding: 18px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <h2 style="font-size: 1.4rem; color: var(--primary-blue);">📖 Pembahasan Soal</h2>
-          <button type="button" class="btn btn-outline" style="width: auto; padding: 8px 14px; font-size: 0.95rem;" onclick="goToScreen('screen-result')">
-            ⬅️ Hasil
-          </button>
-        </div>
-        <div id="reviewContainer"></div>
-        <button type="button" class="btn btn-blue" style="margin-top: 10px;" onclick="goToScreen('screen-result')">
-          ⬅️ KEMBALI KE HASIL KUIS
+      <button type="button" class="btn-secondary" onclick="openReview()">
+        <span>📋</span>
+        <span>LIHAT PEMBAHASAN JAWABAN</span>
+      </button>
+
+      <button type="button" class="btn-primary" onclick="goToSetup()">
+        <span>🔄</span>
+        <span>MAIN LAGI / GANTI MAPEL</span>
+      </button>
+    </div>
+
+    <!-- SCREEN 5: REVIEW -->
+    <div id="screenReview" class="screen card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:1.2rem; font-weight:900; color:var(--primary-dark);">📋 Pembahasan Soal</h2>
+        <button type="button" class="icon-btn" onclick="showScreen('screenResult')">⬅️ Kembali</button>
+      </div>
+      <div id="reviewList" style="display:flex; flex-direction:column; gap:10px; max-height:62vh; overflow-y:auto; padding-right:4px;"></div>
+      <button type="button" class="btn-primary" onclick="showScreen('screenResult')">
+        ⬅️ Kembali ke Hasil Skor
+      </button>
+    </div>
+
+    <!-- SCREEN 6: TEACHER DASHBOARD -->
+    <div id="screenTeacher" class="screen card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:1.2rem; font-weight:900; color:var(--primary-dark);">👩‍🏫 Dashboard Rekap Nilai</h2>
+        <button type="button" class="icon-btn" onclick="showScreen('screenWelcome')">✖️ Tutup</button>
+      </div>
+
+      <p style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">
+        Data nilai siswa tersimpan otomatis di perangkat ini (SDN 014 Karya Tunas Jaya).
+      </p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button type="button" class="btn-secondary" style="font-size:0.85rem; padding:10px;" onclick="exportCSV()">
+          📥 Unduh CSV (Excel)
+        </button>
+        <button type="button" class="btn-outline" style="font-size:0.85rem; padding:10px; color:var(--red-dark); border-color:#FCA5A5;" onclick="clearTeacherRecords()">
+          🗑️ Hapus Riwayat
         </button>
       </div>
-    </section>
 
-    <!-- DASHBOARD GURU TERPADU -->
-    <section id="screen-guru" class="screen">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-          <div>
-            <h2 style="color:var(--primary-blue);">🎓 Dashboard Guru</h2>
-            <p style="font-size:0.85rem; color:var(--text-muted); font-weight:700;">Rekap Nilai Siswa di Perangkat Ini</p>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-green" style="width:auto; padding:10px 14px; font-size:0.95rem;" onclick="downloadGuruCSV()">📥 Unduh Excel</button>
-            <button type="button" class="btn btn-outline" style="width:auto; padding:10px 14px; font-size:0.95rem;" onclick="goToScreen('screen-welcome')">Keluar</button>
-          </div>
-        </div>
-
-        <div style="overflow-x:auto;">
-          <table class="guru-table">
-            <thead>
-              <tr>
-                <th>Waktu</th>
-                <th>No</th>
-                <th>Nama Siswa</th>
-                <th>Kelas</th>
-                <th>Mapel</th>
-                <th>Mode</th>
-                <th>Benar</th>
-                <th>Nilai</th>
-              </tr>
-            </thead>
-            <tbody id="guruTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- MODAL KONFIRMASI SELESAI -->
-  <div class="modal-overlay" id="confirmModal">
-    <div class="modal-box">
-      <div style="font-size: 3.5rem; margin-bottom: 8px;">🏁</div>
-      <h3 class="font-fun" style="font-size: 1.5rem; color: var(--primary-blue); margin-bottom: 8px;">
-        Selesai Mengerjakan Kuis?
-      </h3>
-      <p id="confirmModalText" style="font-weight: 700; color: var(--text-muted); margin-bottom: 20px;"></p>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <button type="button" class="btn btn-outline" onclick="closeConfirmModal()">Cek Lagi</button>
-        <button type="button" class="btn btn-green" onclick="finishQuiz()">Ya, Selesai!</button>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Siswa</th>
+              <th>Mapel</th>
+              <th>Mode</th>
+              <th>Nilai</th>
+              <th>Waktu</th>
+            </tr>
+          </thead>
+          <tbody id="teacherTableBody">
+            <tr><td colspan="6" style="text-align:center;">Belum ada data pengerjaan.</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
-  </div>
 
-  <!-- MODAL LOGIN GURU -->
-  <div class="modal-overlay" id="guruLoginModal">
-    <div class="modal-box">
-      <div style="font-size: 3rem; margin-bottom: 6px;">🔐</div>
-      <h3 class="font-fun" style="font-size: 1.4rem; color: var(--primary-blue); margin-bottom: 6px;">Masuk Mode Guru</h3>
-      <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:14px;">Masukkan PIN Guru (Default: <strong>123456</strong>)</p>
-      <input type="password" id="guruPinField" class="form-input" placeholder="PIN Guru" style="text-align:center; margin-bottom:12px;">
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <button type="button" class="btn btn-outline" onclick="document.getElementById('guruLoginModal').classList.remove('open')">Batal</button>
-        <button type="button" class="btn btn-blue" onclick="verifyGuruPin()">Masuk</button>
-      </div>
-    </div>
+    <!-- FOOTER -->
+    <footer class="footer">
+      SDN 014 Karya Tunas Jaya • Pengembang: Haryanto, S.Pd.<br>
+      Media Pembelajaran Interaktif Kelas 2 SD – Kurikulum Merdeka
+    </footer>
   </div>
 
   <script>
-    const BANK_SOAL_PANCASILA = [
-      { id: "PP-2-01", visual: "⭐", pertanyaan: "Simbol sila pertama Pancasila adalah ....", pilihan: { A: "Bintang emas", B: "Rantai emas", C: "Pohon beringin" }, kunci: "A", pembahasan: "Sila pertama Pancasila (Ketuhanan Yang Maha Esa) dilambangkan dengan bintang emas bersudut lima." },
-      { id: "PP-2-02", visual: "🌳", pertanyaan: "Pohon beringin adalah simbol Pancasila sila ke-....", pilihan: { A: "Dua", B: "Tiga", C: "Empat" }, kunci: "B", pembahasan: "Pohon beringin melambangkan sila ketiga Pancasila, yaitu Persatuan Indonesia." },
-      { id: "PP-2-03", visual: "👟🏠", pertanyaan: "Setelah pulang sekolah, sebaiknya sepatu diletakkan di ....", pilihan: { A: "Atas meja belajar", B: "Rak sepatu", C: "Depan televisi" }, kunci: "B", pembahasan: "Meletakkan sepatu di rak sepatu membuat rumah tetap rapi dan sepatu mudah ditemukan." },
-      { id: "PP-2-04", visual: "🏫⏰", pertanyaan: "Bel masuk sekolah berbunyi pukul 07.00. Siswa sebaiknya datang ....", pilihan: { A: "Sebelum bel berbunyi", B: "Setelah pelajaran selesai", C: "Saat jam istirahat" }, kunci: "A", pembahasan: "Datang sebelum bel berbunyi menunjukkan sikap disiplin dan mematuhi tata tertib sekolah." },
-      { id: "PP-2-05", visual: "🌾☁️", pertanyaan: "Bunyi sila kelima Pancasila adalah Keadilan sosial bagi seluruh ....", pilihan: { A: "Warga sekolah", B: "Rakyat Indonesia", C: "Anak-anak" }, kunci: "B", pembahasan: "Sila kelima berbunyi: Keadilan sosial bagi seluruh rakyat Indonesia, dengan simbol padi dan kapas." },
-      { id: "PP-2-06", visual: "🍚🙏", pertanyaan: "Sebelum dan sesudah makan, kita wajib ....", pilihan: { A: "Berdoa", B: "Bercanda", C: "Menonton TV" }, kunci: "A", pembahasan: "Berdoa sebelum dan sesudah makan adalah aturan baik di rumah sebagai rasa syukur kepada Tuhan." },
-      { id: "PP-2-07", visual: "🕌⛪", pertanyaan: "Dina beragama Islam dan Maria beragama Kristen. Saat Maria beribadah, sikap Dina sebaiknya ....", pilihan: { A: "Mengajaknya bermain", B: "Menghormati dan tidak mengganggu", C: "Membuat keributan" }, kunci: "B", pembahasan: "Menghormati teman yang sedang beribadah adalah pengamalan sila pertama Pancasila." },
-      { id: "PP-2-08", visual: "🚲🤕", pertanyaan: "Edo melihat adiknya terjatuh dari sepeda. Tindakan Edo yang sesuai sila kedua Pancasila adalah ....", pilihan: { A: "Menertawakannya", B: "Membiarkannya menangis", C: "Segera menolong dan mengobatinya" }, kunci: "C", pembahasan: "Menolong orang yang kesusahan mencerminkan rasa kemanusiaan sesuai sila kedua (Rantai emas)." },
-      { id: "PP-2-09", visual: "🧹✨", pertanyaan: "Manfaat mematuhi jadwal piket kebersihan di kelas adalah ....", pilihan: { A: "Kelas menjadi bersih dan nyaman", B: "Pekerjaan menjadi lebih berat", C: "Siswa menjadi sering bertengkar" }, kunci: "A", pembahasan: "Jika semua siswa mematuhi jadwal piket, kelas menjadi bersih, sehat, dan nyaman untuk belajar." },
-      { id: "PP-2-10", visual: "🐂🗣️", pertanyaan: "Siswa kelas 2 ingin menentukan ketua kelas. Cara terbaik sesuai sila keempat Pancasila adalah ....", pilihan: { A: "Ditunjuk satu anak saja", B: "Bermusyawarah bersama", C: "Berebut menjadi ketua" }, kunci: "B", pembahasan: "Sila keempat (Kepala banteng) mengajarkan kita menyelesaikan masalah bersama dengan bermusyawarah." },
-      { id: "PP-2-11", visual: "👋🚪", pertanyaan: "Sebelum berangkat bermain ke rumah teman, Siti sebaiknya ....", pilihan: { A: "Langsung pergi diam-diam", B: "Berpamitan kepada orang tua", C: "Menunggu malam hari" }, kunci: "B", pembahasan: "Berpamitan kepada orang tua membuat orang tua tahu keberadaan kita dan tidak khawatir." },
-      { id: "PP-2-12", visual: "🇮🇩🤝", pertanyaan: "Saat upacara bendera hari Senin berlangsung, sikap kita yang benar adalah ....", pilihan: { A: "Mengobrol dengan teman", B: "Berdiri tegak dan khidmat", C: "Duduk di lapangan" }, kunci: "B", pembahasan: "Mengikuti upacara bendera dengan tertib menumbuhkan rasa cinta tanah air (Sila ke-3)." },
-      { id: "PP-2-13", visual: "😴📚", pertanyaan: "Beni tidur terlalu larut malam karena bermain game. Akibat yang mungkin dialami Beni esok pagi adalah ....", pilihan: { A: "Bangun kesiangan dan mengantuk di kelas", B: "Badan menjadi sangat segar", C: "Mendapat pujian dari guru" }, kunci: "A", pembahasan: "Melanggar aturan jam tidur membuat tubuh kurang istirahat sehingga bangun kesiangan dan mengantuk." },
-      { id: "PP-2-14", visual: "🍰👧👦", pertanyaan: "Ibu memberi satu kotak kue untuk Raka dan adiknya. Sikap Raka yang adil adalah ....", pilihan: { A: "Memakan semuanya sendiri", B: "Membagi kue sama rata dengan adik", C: "Memberi adik bagian paling kecil" }, kunci: "B", pembahasan: "Bersikap adil kepada anggota keluarga adalah penerapan sila kelima Pancasila." },
-      { id: "PP-2-15", visual: "🙋‍♂️🏫", pertanyaan: "Ketika ibu guru sedang menjelaskan pelajaran di depan kelas, siswa harus ....", pilihan: { A: "Mendengarkan dengan tenang", B: "Bermain kertas pesawat", C: "Berjalan keliling kelas" }, kunci: "A", pembahasan: "Mendengarkan guru dengan tenang membantu kita memahami pelajaran dan menghormati guru." },
-      { id: "PP-2-16", visual: "⛓️✨", pertanyaan: "Simbol rantai emas pada perisai Burung Garuda memiliki mata rantai berbentuk lingkaran dan ....", pilihan: { A: "Segitiga", B: "Persegi", C: "Bintang" }, kunci: "B", pembahasan: "Mata rantai berbentuk persegi melambangkan laki-laki dan lingkaran melambangkan perempuan yang saling membantu." },
-      { id: "PP-2-17", visual: "📚🤫", pertanyaan: "Di perpustakaan sekolah ada aturan dilarang berbicara keras. Mengapa aturan itu dibuat?", pilihan: { A: "Agar buku tidak cepat rusak", B: "Agar teman lain bisa membaca dengan tenang", C: "Agar penjaga perpustakaan bisa tidur" }, kunci: "B", pembahasan: "Suasana yang tenang di perpustakaan membuat semua pengunjung bisa membaca dan belajar dengan fokus." },
-      { id: "PP-2-18", visual: "🗳️😊", pertanyaan: "Dalam musyawarah kelas, usulan Lani tidak terpilih sebagai keputusan bersama. Sikap Lani sebaiknya ....", pilihan: { A: "Marah dan tidak mau ikut kegiatan", B: "Menerima keputusan dengan lapang dada", C: "Memaksa teman mengikuti usulannya" }, kunci: "B", pembahasan: "Dalam musyawarah (Sila ke-4), kita harus menghargai pendapat orang lain dan menerima hasil keputusan bersama." },
-      { id: "PP-2-19", visual: "🌱💧", pertanyaan: "Warga kampung bekerja bakti membersihkan selokan agar tidak banjir saat hujan. Kegiatan ini mencerminkan sila ke-....", pilihan: { A: "Satu", B: "Tiga", C: "Empat" }, kunci: "B", pembahasan: "Bekerja bakti dan bergotong royong menjaga lingkungan mempererat persatuan warga (Sila ke-3)." },
-      { id: "PP-2-20", visual: "🗑️🍌", pertanyaan: "Udin melihat kulit pisang tergeletak di lantai koridor sekolah. Hal terbaik yang dilakukan Udin adalah ....", pilihan: { A: "Melompatinya agar tidak jatuh", B: "Membuangnya ke tempat sampah agar tidak ada yang terpeleset", C: "Memanggil teman untuk melihatnya" }, kunci: "B", pembahasan: "Membuang kulit pisang ke tempat sampah menjaga kebersihan sekaligus melindungi teman dari bahaya terpeleset." }
-    ];
+    // =========================================================================
+    // BANK SOAL LENGKAP: PENDIDIKAN PANCASILA (20) + B. INDONESIA (20) + MATEMATIKA (20)
+    // =========================================================================
+    const QUESTION_BANK = {
+      pancasila: {
+        title: "Pendidikan Pancasila",
+        icon: "🦅",
+        questions: [
+          {
+            id: "PP01",
+            question: "⭐ Simbol sila pertama Pancasila pada perisai Garuda Pancasila adalah ....",
+            options: ["Bintang emas", "Rantai emas", "Pohon beringin"],
+            answerIndex: 0,
+            explanation: "Sila pertama 'Ketuhanan Yang Maha Esa' dilambangkan dengan gambar bintang emas."
+          },
+          {
+            id: "PP02",
+            question: "🔗 Simbol rantai emas melambangkan sila Pancasila yang berbunyi ....",
+            options: ["Persatuan Indonesia", "Kemanusiaan yang adil dan beradab", "Keadilan sosial bagi seluruh rakyat Indonesia"],
+            answerIndex: 1,
+            explanation: "Rantai emas adalah simbol sila kedua: Kemanusiaan yang adil dan beradab."
+          },
+          {
+            id: "PP03",
+            question: "🌳 Pohon beringin merupakan simbol Pancasila sila ke-....",
+            options: ["Dua", "Tiga", "Empat"],
+            answerIndex: 1,
+            explanation: "Sila ketiga 'Persatuan Indonesia' memiliki simbol pohon beringin yang rindang."
+          },
+          {
+            id: "PP04",
+            question: "🐂 Kepala banteng menjadi simbol sila keempat karena banteng merupakan hewan yang suka ....",
+            options: ["Hidup menyendiri", "Berkumpul bersama", "Tidur sepanjang hari"],
+            answerIndex: 1,
+            explanation: "Banteng suka berkumpul, seperti manusia yang berkumpul untuk bermusyawarah."
+          },
+          {
+            id: "PP05",
+            question: "🌾 Kapas dan padi merupakan simbol sila kelima Pancasila yang melambangkan kebutuhan dasar manusia yaitu ....",
+            options: ["Mainan dan hiburan", "Sandang (pakaian) dan pangan (makanan)", "Rumah dan kendaraan"],
+            answerIndex: 1,
+            explanation: "Kapas melambangkan sandang (pakaian) dan padi melambangkan pangan (makanan)."
+          },
+          {
+            id: "PP06",
+            question: "🦅 Jumlah bulu pada masing-masing sayap burung Garuda Pancasila adalah ....",
+            options: ["17 helai", "8 helai", "45 helai"],
+            answerIndex: 0,
+            explanation: "Masing-masing sayap Garuda Pancasila berjumlah 17 helai bulu, melambangkan tanggal 17 kemerdekaan."
+          },
+          {
+            id: "PP07",
+            question: "🇮🇩 Warna merah pada perisai Garuda Pancasila memiliki arti ....",
+            options: ["Kesucian", "Keberanian", "Kedamaian"],
+            answerIndex: 1,
+            explanation: "Warna merah berarti keberanian, sedangkan warna putih berarti kesucian."
+          },
+          {
+            id: "PP08",
+            question: "🙏 Sebelum mulai belajar di kelas, Siti dan teman-teman berdoa bersama. Sikap tersebut sesuai dengan sila ke-....",
+            options: ["Pertama", "Ketiga", "Kelima"],
+            answerIndex: 0,
+            explanation: "Berdoa sebelum dan sesudah belajar adalah pengamalan sila pertama Pancasila."
+          },
+          {
+            id: "PP09",
+            question: "🤝 Edo terjatuh saat bermain sepeda. Beni segera menolong Edo berdiri. Sikap Beni sesuai dengan sila ke-....",
+            options: ["Pertama", "Kedua", "Keempat"],
+            answerIndex: 1,
+            explanation: "Menolong teman yang kesulitan adalah wujud kemanusiaan sesuai sila kedua Pancasila."
+          },
+          {
+            id: "PP10",
+            question: "🧹 Siswa kelas 2 bekerja bakti membersihkan halaman sekolah bersama-sama agar cepat selesai. Sikap ini mencerminkan sila ke-....",
+            options: ["Dua", "Tiga", "Empat"],
+            answerIndex: 1,
+            explanation: "Gotong royong dan kerja sama menjaga persatuan sesuai dengan sila ketiga Pancasila."
+          },
+          {
+            id: "PP11",
+            question: "🗳️ Kelas 2 akan memilih ketua kelas baru. Cara yang paling sesuai dengan sila keempat Pancasila adalah ....",
+            options: ["Ditunjuk langsung oleh anak paling besar", "Bermusyawarah dan pemungutan suara", "Berebut siapa yang paling cepat maju"],
+            answerIndex: 1,
+            explanation: "Sila keempat mengajarkan pengambilan keputusan bersama melalui musyawarah."
+          },
+          {
+            id: "PP12",
+            question: "⚖️ Ibu membagi kue sama rata kepada Dayu dan adiknya tanpa membeda-bedakan. Sikap Ibu sesuai dengan sila ke-....",
+            options: ["Ketiga", "Keempat", "Kelima"],
+            answerIndex: 2,
+            explanation: "Bersikap adil kepada sesama merupakan pengamalan sila kelima Pancasila."
+          },
+          {
+            id: "PP13",
+            question: "🏠 Contoh aturan yang berlaku di rumah pada pagi hari adalah ....",
+            options: ["Merapikan tempat tidur setelah bangun", "Menonton televisi sampai larut malam", "Meninggalkan piring kotor di sofa"],
+            answerIndex: 0,
+            explanation: "Merapikan tempat tidur setelah bangun pagi melatih kedisiplinan dan tanggung jawab di rumah."
+          },
+          {
+            id: "PP14",
+            question: "👋 Sebelum berangkat ke sekolah, sebaiknya kita .... kepada ayah dan ibu.",
+            options: ["Langsung pergi diam-diam", "Berpamitan dan mencium tangan", "Berteriak dari luar pagar"],
+            answerIndex: 1,
+            explanation: "Berpamitan kepada orang tua adalah aturan sopan santun di rumah."
+          },
+          {
+            id: "PP15",
+            question: "🏫 Salah satu tata tertib saat berada di dalam kelas adalah ....",
+            options: ["Berbicara keras saat guru menjelaskan", "Mendengarkan penjelasan guru dengan tertib", "Membuang bungkus jajan di kolong meja"],
+            answerIndex: 1,
+            explanation: "Mendengarkan guru dengan tenang membuat suasana belajar menjadi nyaman dan tertib."
+          },
+          {
+            id: "PP16",
+            question: "✨ Manfaat jika semua anggota keluarga mematuhi aturan di rumah adalah ....",
+            options: ["Rumah menjadi berantakan", "Suasana rumah rukun, nyaman, dan damai", "Sering terjadi pertengkaran"],
+            answerIndex: 1,
+            explanation: "Mematuhi aturan membuat kehidupan di rumah berjalan tertib, rukun, dan nyaman."
+          },
+          {
+            id: "PP17",
+            question: "⏰ Akibat jika siswa datang terlambat ke sekolah adalah ....",
+            options: ["Mendapat hadiah piala", "Ketinggalan pelajaran di awal jam", "Disukai semua teman"],
+            answerIndex: 1,
+            explanation: "Datang terlambat membuat kita ketinggalan pelajaran dan melanggar tata tertib sekolah."
+          },
+          {
+            id: "PP18",
+            question: "💬 Saat teman sedang menyampaikan pendapat dalam diskusi kelompok, sikap kita sebaiknya ....",
+            options: ["Memotong pembicaraannya", "Mendengarkan dengan baik sampai selesai", "Menertawakan pendapatnya"],
+            answerIndex: 1,
+            explanation: "Menghargai pendapat orang lain adalah kunci musyawarah yang baik."
+          },
+          {
+            id: "PP19",
+            question: "🗑️ Jika melihat sampah plastik berserakan di halaman sekolah, tindakan yang tepat adalah ....",
+            options: ["Membiarkannya saja", "Memungut dan membuangnya ke tempat sampah", "Menendangnya ke depan kelas lain"],
+            answerIndex: 1,
+            explanation: "Menjaga kebersihan lingkungan sekolah adalah tanggung jawab seluruh warga sekolah."
+          },
+          {
+            id: "PP20",
+            question: "📜 Semboyan bangsa Indonesia yang tertulis pada pita yang dicengkeram burung Garuda adalah ....",
+            options: ["Tut Wuri Handayani", "Bhinneka Tunggal Ika", "Ing Ngarsa Sung Tuladha"],
+            answerIndex: 1,
+            explanation: "Bhinneka Tunggal Ika artinya walaupun berbeda-beda tetapi tetap satu jua."
+          }
+        ]
+      },
 
-    const BANK_SOAL_BINDO = [
-      { id: "BI-2-01", visual: "😢💧", pertanyaan: "Saat mainan kesayangannya rusak, adik merasa ....", pilihan: { A: "Senang", B: "Sedih", C: "Bangga" }, kunci: "B", pembahasan: "Kehilangan atau rusaknya barang kesayangan menimbulkan perasaan sedih." },
-      { id: "BI-2-02", visual: "😱👻", pertanyaan: "Wajah Edo tampak pucat dan gemetar saat mendengar suara petir yang sangat keras. Edo sedang merasa ....", pilihan: { A: "Takut", B: "Marah", C: "Mengantuk" }, kunci: "A", pembahasan: "Pucat dan gemetar merupakan ekspresi saat seseorang merasa takut." },
-      { id: "BI-2-03", visual: "✍️🏙️", pertanyaan: "Penulisan huruf kapital yang tepat untuk nama orang dan kota adalah ....", pilihan: { A: "siti tinggal di kota bandung.", B: "Siti tinggal di kota Bandung.", C: "siti tinggal di kota Bandung." }, kunci: "B", pembahasan: "Huruf kapital digunakan pada awal kalimat, huruf pertama nama orang (Siti), dan nama kota (Bandung)." },
-      { id: "BI-2-04", visual: "❓🙋‍♀️", pertanyaan: "Tanda baca yang tepat untuk mengakhiri kalimat 'Di mana rumahmu...' adalah ....", pilihan: { A: "Tanda seru (!)", B: "Tanda tanya (?)", C: "Tanda titik (.)" }, kunci: "B", pembahasan: "Kalimat yang menanyakan sesuatu selalu diakhiri dengan tanda tanya (?)." },
-      { id: "BI-2-05", visual: "🚦🚶‍♂️", pertanyaan: "Saat hendak menyeberang jalan raya yang ramai, tempat paling aman adalah ....", pilihan: { A: "Trotoar", B: "Zebra cross", C: "Tengah tikungan" }, kunci: "B", pembahasan: "Zebra cross adalah jalur bergaris putih hitam di jalan raya yang khusus disediakan untuk pejalan kaki menyeberang." },
-      { id: "BI-2-06", visual: "🔴🟡🟢", pertanyaan: "Ketika lampu lalu lintas menyala berwarna merah, pengendara kendaraan harus ....", pilihan: { A: "Berhenti", B: "Berjalan cepat", C: "Bersiap-siap" }, kunci: "A", pembahasan: "Lampu merah berarti berhenti, lampu kuning berarti hati-hati, dan lampu hijau berarti jalan." },
-      { id: "BI-2-07", visual: "📖👦", pertanyaan: "Bacalah kalimat berikut:\n'Beni membaca buku cerita di perpustakaan.'\nKata yang menunjukkan tempat pada kalimat di atas adalah ....", pilihan: { A: "Beni", B: "Buku cerita", C: "Perpustakaan" }, kunci: "C", pembahasan: "Kata keterangan tempat biasanya diawali kata 'di', yaitu 'di perpustakaan'." },
-      { id: "BI-2-08", visual: "🧩📝", pertanyaan: "Susunlah kata-kata acak berikut menjadi kalimat yang benar:\n'menyiram - Ibu - bunga - pagi hari - pada'", pilihan: { A: "Ibu menyiram bunga pada pagi hari.", B: "Bunga menyiram Ibu pada pagi hari.", C: "Pagi hari bunga Ibu pada menyiram." }, kunci: "A", pembahasan: "Susunan kalimat berpola S-P-O-K yang tepat adalah: Ibu (S) menyiram (P) bunga (O) pada pagi hari (K)." },
-      { id: "BI-2-09", visual: "🏥👨‍⚕️", pertanyaan: "Lani sedang demam tinggi. Ibu membawa Lani pergi ke .... untuk diperiksa dokter.", pilihan: { A: "Pasar", B: "Puskesmas atau rumah sakit", C: "Perpustakaan" }, kunci: "B", pembahasan: "Puskesmas atau rumah sakit adalah tempat orang sakit berobat dan diperiksa oleh dokter." },
-      { id: "BI-2-10", visual: "🍎🍌", pertanyaan: "Manakah kalimat berikut yang merupakan kalimat fakta (kenyataan)?", pilihan: { A: "Kucing bisa terbang ke bulan.", B: "Matahari terbit di sebelah timur.", C: "Semua pohon berwarna ungu." }, kunci: "B", pembahasan: "Matahari terbit di sebelah timur adalah peristiwa nyata yang benar-benar terjadi (fakta)." },
-      { id: "BI-2-11", visual: "🦄🌈", pertanyaan: "Manakah kalimat berikut yang merupakan cerita khayalan (fiksi)?", pilihan: { A: "Ikan hidup di dalam air.", B: "Kelinci itu bisa berbicara dan memakai sepatu.", C: "Siswa kelas 2 belajar membaca." }, kunci: "B", pembahasan: "Hewan yang bisa berbicara dan memakai sepatu hanya ada dalam cerita khayalan atau dongeng (fiksi)." },
-      { id: "BI-2-12", visual: "📱👀", pertanyaan: "Jika terlalu lama menatap layar gawai atau televisi dari jarak dekat, bagian tubuh yang bisa sakit adalah ....", pilihan: { A: "Mata", B: "Kaki", C: "Telinga" }, kunci: "A", pembahasan: "Menatap layar terlalu lama dan dekat membuat mata lelah, perih, dan bisa merusak kesehatan mata." },
-      { id: "BI-2-13", visual: "🗣️👂", pertanyaan: "Lawannya kata 'ramai' adalah ....", pilihan: { A: "Bising", B: "Sepi", C: "Banyak" }, kunci: "B", pembahasan: "Antonim atau lawan kata dari ramai adalah sepi atau sunyi." },
-      { id: "BI-2-14", visual: "🤝😊", pertanyaan: "Saat tidak sengaja menginjak kaki teman, kata santun yang harus diucapkan adalah ....", pilihan: { A: "Tolong", B: "Maaf", C: "Terima kasih" }, kunci: "B", pembahasan: "Kata 'maaf' diucapkan ketika kita melakukan kesalahan kepada orang lain." },
-      { id: "BI-2-15", visual: "🎁🙏", pertanyaan: "Nenek membelikan tas sekolah baru untuk Udin. Udin sebaiknya mengucapkan ....", pilihan: { A: "Permisi, Nek", B: "Terima kasih, Nek", C: "Maaf, Nek" }, kunci: "B", pembahasan: "Kata 'terima kasih' diucapkan saat kita menerima bantuan atau pemberian dari orang lain." },
-      { id: "BI-2-16", visual: "🧼👐", pertanyaan: "Perhatikan urutan cara mencuci tangan berikut:\n1. Basahi tangan dengan air.\n2. Gosok tangan dengan sabun.\n3. ....\n4. Keringkan tangan dengan handuk.\nLangkah nomor 3 yang tepat adalah ....", pilihan: { A: "Bilas tangan dengan air bersih", B: "Langsung makan kue", C: "Oleskan tanah ke tangan" }, kunci: "A", pembahasan: "Setelah menggosok tangan dengan sabun, tangan harus dibilas dengan air bersih sebelum dikeringkan." },
-      { id: "BI-2-17", visual: "🐘🐭", pertanyaan: "Perhatikan kalimat berikut:\n'Badan gajah sangat besar, sedangkan badan semut sangat ....'", pilihan: { A: "Tinggi", B: "Kecil", C: "Lebar" }, kunci: "B", pembahasan: "Lawan kata dari 'besar' yang sesuai untuk menggambarkan ukuran semut adalah 'kecil'." },
-      { id: "BI-2-18", visual: "📊🍎", pertanyaan: "Di kelas 2A, ada 10 siswa suka buah apel, 6 siswa suka pisang, dan 4 siswa suka jeruk. Buah yang paling banyak disukai siswa adalah ....", pilihan: { A: "Apel", B: "Pisang", C: "Jeruk" }, kunci: "A", pembahasan: "Jumlah penyuka apel paling banyak, yaitu 10 siswa." },
-      { id: "BI-2-19", visual: "🚫🗑️", pertanyaan: "Di taman sekolah terdapat papan bertuliskan:\n'Dilarang membuang sampah sembarangan!'\nMaksud tanda peringatan tersebut adalah ....", pilihan: { A: "Siswa boleh membuang sampah di rumput", B: "Siswa harus membuang sampah di tempat sampah", C: "Siswa dilarang masuk ke taman" }, kunci: "B", pembahasan: "Larangan membuang sampah sembarangan bertujuan agar kita membuang sampah pada tempatnya." },
-      { id: "BI-2-20", visual: "🌞🏃‍♂️", pertanyaan: "Bacalah penggalan cerita berikut:\n'Setiap pagi Dito berolahraga lari pagi bersama ayah. Tubuh Dito menjadi sehat dan kuat.'\nMengapa tubuh Dito sehat dan kuat?", pilihan: { A: "Karena Dito suka tidur siang", B: "Karena Dito rajin berolahraga setiap pagi", C: "Karena Dito banyak makan permen" }, kunci: "B", pembahasan: "Dalam bacaan dijelaskan bahwa Dito rajin berolahraga lari pagi sehingga tubuhnya sehat dan kuat." }
-    ];
+      indonesia: {
+        title: "Bahasa Indonesia",
+        icon: "📖",
+        questions: [
+          {
+            id: "BI01",
+            question: "😊 Mainan kesayangan Rina yang hilang akhirnya ditemukan kembali. Perasaan Rina saat itu adalah ....",
+            options: ["Sedih", "Senang", "Takut"],
+            answerIndex: 1,
+            explanation: "Menemukan kembali barang kesayangan yang hilang membuat hati merasa senang atau gembira."
+          },
+          {
+            id: "BI02",
+            question: "😨 Malam hari lampu rumah tiba-tiba padam dan ruangan menjadi gelap gulita. Adik merasa ....",
+            options: ["Bangga", "Takut", "Gembira"],
+            answerIndex: 1,
+            explanation: "Suasana gelap gulita saat mati lampu sering membuat anak kecil merasa takut."
+          },
+          {
+            id: "BI03",
+            question: "😤 Ketika ada teman yang menyerobot antrean di kantin, sikap yang baik adalah menegurnya dengan bahasa yang ....",
+            options: ["Kasar dan berteriak", "Sopan dan tenang", "Mengejek temannya"],
+            answerIndex: 1,
+            explanation: "Menegur teman sebaiknya menggunakan kalimat yang sopan agar tidak menimbulkan pertengkaran."
+          },
+          {
+            id: "BI04",
+            question: "✍️ Penulisan huruf kapital yang tepat pada awal kalimat dan nama orang adalah ....",
+            options: ["ani pergi ke pasar bersama ibu.", "Ani pergi ke pasar bersama ibu.", "ani pergi ke Pasar bersama Ibu."],
+            answerIndex: 1,
+            explanation: "Huruf kapital digunakan pada huruf pertama awal kalimat dan huruf pertama nama orang (Ani)."
+          },
+          {
+            id: "BI05",
+            question: "📍 Kalimat berikut yang menggunakan tanda baca titik (.) dengan tepat adalah ....",
+            options: ["Ayah membaca koran di teras.", "Siapa nama gurumu.", "Tolong ambilkan buku itu."],
+            answerIndex: 0,
+            explanation: "Tanda titik (.) dipakai pada akhir kalimat berita (pernyataan)."
+          },
+          {
+            id: "BI06",
+            question: "❓ Kata tanya yang tepat untuk menanyakan tempat tinggal seseorang adalah ....",
+            options: ["Kapan", "Di mana", "Berapa"],
+            answerIndex: 1,
+            explanation: "Kata tanya 'Di mana' digunakan untuk menanyakan tempat atau lokasi."
+          },
+          {
+            id: "BI07",
+            question: "🕒 '.... acara lomba menyanyi di sekolah dimulai?' Kata tanya yang tepat untuk melengkapi kalimat tersebut adalah ....",
+            options: ["Siapa", "Kapan", "Apa"],
+            answerIndex: 1,
+            explanation: "Kata tanya 'Kapan' digunakan untuk menanyakan waktu terjadinya suatu peristiwa."
+          },
+          {
+            id: "BI08",
+            question: "👀 Terlalu lama menatap layar gawai (HP) dari jarak dekat dapat menyebabkan mata menjadi ....",
+            options: ["Semakin tajam", "Lelah dan sakit", "Lebih segar"],
+            answerIndex: 1,
+            explanation: "Menatap layar HP terlalu lama dan terlalu dekat membuat mata cepat lelah dan perih."
+          },
+          {
+            id: "BI09",
+            question: "📚 Saat membaca buku cerita, jarak ideal antara mata dan buku sebaiknya sekitar ....",
+            options: ["5 sentimeter", "30 sentimeter", "1 meter"],
+            answerIndex: 1,
+            explanation: "Jarak baca yang sehat antara mata dan buku adalah sekitar 30 sentimeter dengan cahaya terang."
+          },
+          {
+            id: "BI10",
+            question: "🚦 Perhatikan rambu lalu lintas berwarna merah dengan gambar orang menyeberang. Artinya pejalan kaki ....",
+            options: ["Boleh berlari menyeberang", "Dilarang menyeberang jalan", "Harus bersepeda cepat"],
+            answerIndex: 1,
+            explanation: "Rambu dengan tanda larangan berwarna merah berarti dilarang menyeberang jalan di tempat itu."
+          },
+          {
+            id: "BI11",
+            question: "🦓 Tempat yang paling aman bagi pejalan kaki untuk menyeberang jalan raya adalah ....",
+            options: ["Di tengah tikungan jalan", "Zebra cross (jalur penyeberangan)", "Di belakang bus yang berhenti"],
+            answerIndex: 1,
+            explanation: "Zebra cross adalah jalur bergaris putih hitam yang disediakan khusus untuk pejalan kaki menyeberang."
+          },
+          {
+            id: "BI12",
+            question: "🧩 Susunan kata yang tepat menjadi kalimat bermakna adalah: 'menyiram - bunga - Siti - halaman - di'",
+            options: ["Siti menyiram bunga di halaman.", "Bunga halaman menyiram di Siti.", "Di halaman bunga Siti menyiram."],
+            answerIndex: 0,
+            explanation: "Susunan Subjek (Siti) - Predikat (menyiram) - Objek (bunga) - Keterangan (di halaman)."
+          },
+          {
+            id: "BI13",
+            question: "🏠 Pada kalimat 'Kucing itu tidur di bawah meja', kata yang menunjukkan keterangan tempat adalah ....",
+            options: ["Kucing itu", "Tidur", "Di bawah meja"],
+            answerIndex: 2,
+            explanation: "'Di bawah meja' menerangkan tempat di mana kucing itu tidur."
+          },
+          {
+            id: "BI14",
+            question: "📖 Bacalah teks singkat berikut!\n'Pagi ini udara sangat cerah. Dito dan ayahnya membersihkan selokan di depan rumah agar tidak tersumbat sampah.'\nMengapa Dito dan ayahnya membersihkan selokan?",
+            options: ["Agar selokan tidak tersumbat sampah", "Karena ingin mencari ikan", "Untuk bermain air hujan"],
+            answerIndex: 0,
+            explanation: "Dalam bacaan dijelaskan bahwa selokan dibersihkan agar tidak tersumbat sampah."
+          },
+          {
+            id: "BI15",
+            question: "👨 Siapa tokoh yang menemani Dito membersihkan selokan pada cerita soal sebelumnya?",
+            options: ["Kakaknya", "Ayahnya", "Tetangganya"],
+            answerIndex: 1,
+            explanation: "Pada teks disebutkan 'Dito dan ayahnya membersihkan selokan'."
+          },
+          {
+            id: "BI16",
+            question: "💧 Arti kata 'hemat' dalam kalimat 'Kita harus hemat menggunakan air bersih' adalah ....",
+            options: ["Memakai air secara berlebihan", "Menggunakan air seperlunya dan tidak boros", "Membiarkan keran air terus terbuka"],
+            answerIndex: 1,
+            explanation: "Hemat berarti berhati-hati dalam menggunakan sesuatu dan tidak boros."
+          },
+          {
+            id: "BI17",
+            question: "🧹 Kalimat aktif yang menunjukkan kegiatan membantu orang tua di rumah adalah ....",
+            options: ["Lantai kamar disapu oleh Lani.", "Lani menyapu lantai kamar.", "Sapulah lantai kamarmu!"],
+            answerIndex: 1,
+            explanation: "'Lani menyapu lantai kamar' menggunakan kata kerja aktif berawalan me- (menyapu)."
+          },
+          {
+            id: "BI18",
+            question: "🙏 Ungkapan permintaan tolong yang santun kepada kakak adalah ....",
+            options: ["Kak, cepat ambilkan tasku!", "Kak, tolong bantu aku mengambil tas di rak atas.", "Ambilkan tasku sekarang juga!"],
+            answerIndex: 1,
+            explanation: "Menggunakan kata 'tolong' membuat permintaan terdengar sopan dan menghargai orang lain."
+          },
+          {
+            id: "BI19",
+            question: "🖼️ Gambar seri yang disusun secara urut dari awal sampai akhir berguna untuk membantu kita ....",
+            options: ["Menghitung luas lapangan", "Menceritakan kembali suatu peristiwa secara runtut", "Menggambar peta dunia"],
+            answerIndex: 1,
+            explanation: "Gambar seri membantu siswa menyusun cerita secara berurutan dari awal hingga akhir."
+          },
+          {
+            id: "BI20",
+            question: "📅 Nama hari dan bulan selalu diawali huruf kapital. Penulisan kalimat yang benar adalah ....",
+            options: ["Upacara bendera dilaksanakan setiap hari senin.", "Upacara bendera dilaksanakan setiap hari Senin.", "upacara bendera dilaksanakan setiap Hari senin."],
+            answerIndex: 1,
+            explanation: "Nama hari 'Senin' harus diawali dengan huruf kapital (S)."
+          }
+        ]
+      },
 
-    var state = {
-      soundEnabled: true,
-      student: { nama: "", absen: "", kelas: "2A" },
-      selectedSubject: "Pendidikan Pancasila",
-      mode: "belajar",
-      questions: [],
-      currentIndex: 0,
-      userAnswers: {},
-      lockedQuestions: {}
+      matematika: {
+        title: "Matematika",
+        icon: "🔢",
+        questions: [
+          {
+            id: "MT01",
+            question: "🔢 Lambang bilangan dari 'tujuh puluh delapan' adalah ....",
+            options: ["87", "78", "708"],
+            answerIndex: 1,
+            explanation: "Tujuh puluh (70) ditambah delapan (8) ditulis dengan lambang bilangan 78."
+          },
+          {
+            id: "MT02",
+            question: "📝 Nama bilangan dari 94 adalah ....",
+            options: ["Sembilan puluh empat", "Empat puluh sembilan", "Sembilan empat puluh"],
+            answerIndex: 0,
+            explanation: "Angka 9 menempati puluhan (sembilan puluh) dan angka 4 menempati satuan (empat)."
+          },
+          {
+            id: "MT03",
+            question: "🏷️ Pada bilangan 85, angka 8 menempati nilai tempat ....",
+            options: ["Satuan", "Puluhan", "Ratusan"],
+            answerIndex: 1,
+            explanation: "Pada bilangan dua angka (85), angka 8 di sebelah kiri bernilai puluhan (80) dan 5 bernilai satuan."
+          },
+          {
+            id: "MT04",
+            question: "💯 Bilangan yang terdiri dari 1 ratusan, 0 puluhan, dan 0 satuan adalah ....",
+            options: ["10", "100", "101"],
+            answerIndex: 1,
+            explanation: "1 ratusan = 100, 0 puluhan = 0, dan 0 satuan = 0, sehingga membentuk bilangan 100."
+          },
+          {
+            id: "MT05",
+            question: "⚖️ Tanda perbandingan yang tepat untuk mengisi titik-titik: 67 .... 76 adalah ....",
+            options: ["Lebih dari (>)", "Kurang dari (<)", "Sama dengan (=)"],
+            answerIndex: 1,
+            explanation: "6 puluhan lebih kecil daripada 7 puluhan, sehingga 67 kurang dari (<) 76."
+          },
+          {
+            id: "MT06",
+            question: "📊 Urutan bilangan berikut dari yang TERKECIL ke terbesar yang benar adalah: 54, 45, 62, 59",
+            options: ["45, 54, 59, 62", "62, 59, 54, 45", "45, 59, 54, 62"],
+            answerIndex: 0,
+            explanation: "Urutan dari nilai paling kecil ke paling besar adalah 45, lalu 54, 59, dan 62."
+          },
+          {
+            id: "MT07",
+            question: "➕ Hasil penjumlahan bersusun dari 34 + 25 adalah ....",
+            options: ["58", "59", "69"],
+            answerIndex: 1,
+            explanation: "Satuan: 4 + 5 = 9. Puluhan: 30 + 20 = 50. Jadi 50 + 9 = 59."
+          },
+          {
+            id: "MT08",
+            question: "➕ Hasil penjumlahan dengan teknik menyimpan dari 47 + 28 adalah ....",
+            options: ["65", "75", "85"],
+            answerIndex: 1,
+            explanation: "Satuan: 7 + 8 = 15 (tulis 5, simpan 1 puluhan). Puluhan: 1 + 4 + 2 = 7. Hasilnya 75."
+          },
+          {
+            id: "MT09",
+            question: "➖ Hasil pengurangan bersusun dari 86 - 32 adalah ....",
+            options: ["54", "58", "44"],
+            answerIndex: 0,
+            explanation: "Satuan: 6 - 2 = 4. Puluhan: 80 - 30 = 50. Jadi hasilnya 54."
+          },
+          {
+            id: "MT10",
+            question: "➖ Hasil pengurangan dengan teknik meminjam dari 73 - 26 adalah ....",
+            options: ["53", "47", "57"],
+            answerIndex: 1,
+            explanation: "Pinjam 1 puluhan dari 7 sehingga 13 - 6 = 7. Sisa puluhan 6 - 2 = 4. Jadi hasilnya 47."
+          },
+          {
+            id: "MT11",
+            question: "🍎 Ibu membeli 36 buah jeruk. Ayah membeli lagi 27 buah jeruk. Jumlah seluruh jeruk sekarang adalah ....",
+            options: ["53 buah", "63 buah", "73 buah"],
+            answerIndex: 1,
+            explanation: "36 + 27: satuan 6 + 7 = 13 (tulis 3 simpan 1), puluhan 1 + 3 + 2 = 6. Total 63 buah."
+          },
+          {
+            id: "MT12",
+            question: "🚌 Di dalam bus ada 42 penumpang. Di halte pertama turun 15 penumpang. Sisa penumpang di dalam bus adalah ....",
+            options: ["27 orang", "37 orang", "33 orang"],
+            answerIndex: 0,
+            explanation: "42 - 15: pinjam 1 puluhan menjadi 12 - 5 = 7, lalu 3 - 1 = 2. Sisa 27 orang."
+          },
+          {
+            id: "MT13",
+            question: "🔺 Bangun datar yang memiliki 3 sisi dan 3 titik sudut disebut ....",
+            options: ["Segi empat", "Segitiga", "Lingkaran"],
+            answerIndex: 1,
+            explanation: "Segitiga adalah bangun datar yang dibatasi oleh 3 ruas garis (sisi) dan memiliki 3 titik sudut."
+          },
+          {
+            id: "MT14",
+            question: "⬜ Papan tulis di kelas dan permukaan buku tulis berbentuk bangun datar ....",
+            options: ["Segitiga", "Segi empat", "Lingkaran"],
+            answerIndex: 1,
+            explanation: "Papan tulis dan buku memiliki 4 sisi dan 4 sudut sehingga termasuk bangun datar segi empat."
+          },
+          {
+            id: "MT15",
+            question: "⭕ Bangun datar yang hanya memiliki 1 sisi lengkung dan tidak memiliki titik sudut adalah ....",
+            options: ["Lingkaran", "Persegi", "Segitiga"],
+            answerIndex: 0,
+            explanation: "Lingkaran dibentuk oleh satu garis lengkung tertutup dan tidak memiliki sudut."
+          },
+          {
+            id: "MT16",
+            question: "🎲 Benda di sekitar kita yang berbentuk bangun ruang KUBUS adalah ....",
+            options: ["Dadu permainan", "Bola sepak", "Kaleng susu"],
+            answerIndex: 0,
+            explanation: "Dadu memiliki 6 sisi berbentuk persegi yang sama besar, sehingga berbentuk kubus."
+          },
+          {
+            id: "MT17",
+            question: "📦 Kotak pasta gigi dan penghapus papan tulis merupakan contoh benda berbentuk bangun ruang ....",
+            options: ["Bola", "Balok", "Kerucut"],
+            answerIndex: 1,
+            explanation: "Kotak pasta gigi memiliki sisi-sisi berhadapan yang sama besar berbentuk persegi panjang (balok)."
+          },
+          {
+            id: "MT18",
+            question: "🔢 Lanjutkan pola bilangan loncat berikut: 10, 15, 20, 25, ....",
+            options: ["26", "30", "35"],
+            answerIndex: 1,
+            explanation: "Pola bilangan bertambah 5 setiap langkah (+5). Setelah 25 adalah 25 + 5 = 30."
+          },
+          {
+            id: "MT19",
+            question: "⏰ Jarum pendek menunjuk angka 7 dan jarum panjang menunjuk angka 12. Jam tersebut menunjukkan pukul ....",
+            options: ["07.00", "12.07", "07.12"],
+            answerIndex: 0,
+            explanation: "Jika jarum panjang tepat di angka 12, maka jam menunjukkan waktu tepat sesuai jarum pendek (pukul 07.00)."
+          },
+          {
+            id: "MT20",
+            question: "📏 Panjang pensil Budi 15 cm dan panjang penghapus 5 cm. Benda yang lebih panjang adalah ....",
+            options: ["Penghapus", "Pensil", "Sama panjang"],
+            answerIndex: 1,
+            explanation: "15 cm lebih besar daripada 5 cm, maka pensil lebih panjang daripada penghapus."
+          }
+        ]
+      }
     };
 
-    var audioCtx = null;
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    const STORAGE_KEY = "kuis_ceria_sdn014_records_v1";
+    let state = {
+      studentName: "",
+      mode: "belajar", // 'belajar' | 'tantangan'
+      subject: "pancasila",
+      currentIndex: 0,
+      score: 0,
+      correctCount: 0,
+      wrongCount: 0,
+      answeredCurrent: false,
+      userAnswers: [],
+      startTime: null,
+      soundEnabled: true
+    };
+
+    const LETTERS = ["A", "B", "C"];
+
+    // =========================================================================
+    // AUDIO & SPEECH SYNTHESIS (RAMAH ANAK)
+    // =========================================================================
+    let audioCtx = null;
+
     function getAudioCtx() {
       if (!audioCtx) {
-        var Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
       }
       return audioCtx;
     }
 
-    function playTone(freq, type, duration, delay) {
-      delay = delay || 0;
+    function playTone(freq, duration, type = "sine", delay = 0) {
       if (!state.soundEnabled) return;
       try {
-        var ctx = getAudioCtx();
+        const ctx = getAudioCtx();
         if (!ctx) return;
-        if (ctx.state === 'suspended') ctx.resume();
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
+        if (ctx.state === "suspended") ctx.resume();
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime + delay);
+
+        gain.gain.setValueAtTime(0.16, ctx.currentTime + delay);
         gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(ctx.currentTime + delay);
@@ -700,357 +1356,424 @@
       } catch (e) {}
     }
 
-    function playSoundClick() { playTone(520, 'sine', 0.08, 0); }
-    function playSoundCorrect() { playTone(523.25, 'triangle', 0.14, 0); playTone(659.25, 'triangle', 0.14, 0.1); playTone(783.99, 'triangle', 0.25, 0.2); }
-    function playSoundWrong() { playTone(300, 'sine', 0.18, 0); playTone(250, 'sine', 0.25, 0.15); }
-    function playSoundWin() {
-      var notes = [523.25, 659.25, 783.99, 1046.50];
-      for (var i = 0; i < notes.length; i++) { playTone(notes[i], 'triangle', 0.22, i * 0.12); }
+    function playSoundCorrect() {
+      playTone(523.25, 0.16, "triangle", 0);     // C5
+      playTone(659.25, 0.16, "triangle", 0.1);   // E5
+      playTone(783.99, 0.28, "triangle", 0.2);   // G5
+    }
+
+    function playSoundWrong() {
+      playTone(330, 0.18, "sine", 0);
+      playTone(277.18, 0.26, "sine", 0.14);
+    }
+
+    function playSoundFanfare() {
+      playTone(523.25, 0.15, "triangle", 0);
+      playTone(659.25, 0.15, "triangle", 0.12);
+      playTone(783.99, 0.15, "triangle", 0.24);
+      playTone(1046.5, 0.45, "triangle", 0.36);
     }
 
     function toggleSound() {
       state.soundEnabled = !state.soundEnabled;
-      document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔊' : '🔇';
-      document.getElementById('soundText').textContent = state.soundEnabled ? 'Suara Hidup' : 'Suara Mati';
-      if (state.soundEnabled) playSoundClick();
+      document.getElementById("btnSoundToggle").innerHTML = state.soundEnabled
+        ? '🔊 <span id="soundLabel">Suara</span>'
+        : '🔇 <span id="soundLabel">Mati</span>';
     }
 
-    function goToScreen(screenId) {
-      playSoundClick();
-      var screens = document.querySelectorAll('.screen');
-      for (var i = 0; i < screens.length; i++) {
-        screens[i].classList.remove('active');
-      }
-      document.getElementById(screenId).classList.add('active');
-      window.scrollTo(0, 0);
+    function speakCurrentQuestion() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const qObj = QUESTION_BANK[state.subject].questions[state.currentIndex];
+      const cleanQ = qObj.question.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").replace(/\.\.\.\./g, "titik-titik");
+      const text = `${cleanQ}. Pilihan A: ${qObj.options[0]}. Pilihan B: ${qObj.options[1]}. Pilihan C: ${qObj.options[2]}.`;
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "id-ID";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
     }
 
-    function saveIdentity() {
-      var nama = document.getElementById('inputNama').value.trim();
-      var absen = document.getElementById('inputAbsen').value.trim();
-      var kelas = document.getElementById('inputKelas').value;
-      var errEl = document.getElementById('identityError');
+    // =========================================================================
+    // NAVIGASI & SETUP
+    // =========================================================================
+    function showScreen(screenId) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-      if (!nama || !absen) {
-        errEl.style.display = 'block';
+    function goToSetup() {
+      document.getElementById("nameError").style.display = "none";
+      showScreen("screenSetup");
+    }
+
+    function selectMode(mode) {
+      state.mode = mode;
+      document.getElementById("modeBelajar").classList.toggle("selected", mode === "belajar");
+      document.getElementById("modeTantangan").classList.toggle("selected", mode === "tantangan");
+      playTone(440, 0.08);
+    }
+
+    function selectSubject(subject) {
+      state.subject = subject;
+      document.getElementById("subPancasila").classList.toggle("selected", subject === "pancasila");
+      document.getElementById("subIndonesia").classList.toggle("selected", subject === "indonesia");
+      document.getElementById("subMatematika").classList.toggle("selected", subject === "matematika");
+      playTone(520, 0.08);
+    }
+
+    function startQuiz() {
+      const nameVal = document.getElementById("inputStudentName").value.trim();
+      if (!nameVal) {
+        document.getElementById("nameError").style.display = "block";
+        document.getElementById("inputStudentName").focus();
         playSoundWrong();
         return;
       }
-      errEl.style.display = 'none';
-      state.student = { nama: nama, absen: absen, kelas: kelas };
-      document.getElementById('bannerStudentName').textContent = nama + ' • Kelas ' + kelas + ' (No. ' + absen + ')';
-      goToScreen('screen-subjects');
-    }
 
-    function selectSubject(subjectName) {
-      state.selectedSubject = subjectName;
-      document.getElementById('instSubjectTitle').textContent = subjectName;
-      goToScreen('screen-instructions');
-    }
-
-    function chooseMode(mode) {
-      playSoundClick();
-      state.mode = mode;
-      document.getElementById('modeBelajarCard').classList.toggle('selected', mode === 'belajar');
-      document.getElementById('modeTantanganCard').classList.toggle('selected', mode === 'tantangan');
-    }
-
-    function shuffleArray(arr) {
-      var copy = arr.slice();
-      for (var i = copy.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = copy[i];
-        copy[i] = copy[j];
-        copy[j] = tmp;
-      }
-      return copy;
-    }
-
-    function getActiveBank() {
-      if (state.selectedSubject === 'Bahasa Indonesia') {
-        return BANK_SOAL_BINDO;
-      }
-      return BANK_SOAL_PANCASILA;
-    }
-
-    function startQuiz(shuffle) {
-      var bank = getActiveBank();
-      state.questions = shuffle ? shuffleArray(bank) : bank.slice();
+      state.studentName = nameVal;
       state.currentIndex = 0;
-      state.userAnswers = {};
-      state.lockedQuestions = {};
+      state.score = 0;
+      state.correctCount = 0;
+      state.wrongCount = 0;
+      state.answeredCurrent = false;
+      state.userAnswers = [];
+      state.startTime = Date.now();
 
-      var badge = document.getElementById('quizModeBadge');
-      badge.textContent = state.mode === 'belajar' ? '💡 Mode Belajar' : '🏆 Mode Tantangan';
-      badge.style.background = state.mode === 'belajar' ? '#DBEAFE' : '#FEF08A';
-      badge.style.color = state.mode === 'belajar' ? '#1E40AF' : '#854D0E';
+      const subjInfo = QUESTION_BANK[state.subject];
+      document.getElementById("quizSubjectBadge").textContent = `${subjInfo.icon} ${subjInfo.title}`;
+      document.getElementById("quizStudentTag").textContent = `👤 ${state.studentName} (${state.mode === "belajar" ? "Mode Belajar" : "Mode Tantangan"})`;
 
-      buildQuestionMap();
+      showScreen("screenQuiz");
       renderQuestion();
-      goToScreen('screen-quiz');
     }
 
-    function buildQuestionMap() {
-      var grid = document.getElementById('questionGridMap');
-      grid.innerHTML = '';
-      for (var i = 0; i < state.questions.length; i++) {
-        (function(idx) {
-          var dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'q-dot';
-          dot.textContent = idx + 1;
-          dot.onclick = function() { playSoundClick(); state.currentIndex = idx; renderQuestion(); };
-          grid.appendChild(dot);
-        })(i);
-      }
-    }
-
-    function toggleQuestionMap() {
-      playSoundClick();
-      document.getElementById('questionGridMap').classList.toggle('open');
-    }
-
-    function updateQuestionMap() {
-      var dots = document.querySelectorAll('.q-dot');
-      var answeredCount = 0;
-      for (var idx = 0; idx < dots.length; idx++) {
-        dots[idx].classList.remove('current', 'answered');
-        if (state.userAnswers[idx]) { dots[idx].classList.add('answered'); answeredCount++; }
-        if (idx === state.currentIndex) dots[idx].classList.add('current');
-      }
-      document.getElementById('answeredCountText').textContent = answeredCount;
-    }
-
+    // =========================================================================
+    // LOGIKA KUIS
+    // =========================================================================
     function renderQuestion() {
-      var idx = state.currentIndex;
-      var q = state.questions[idx];
-      var total = state.questions.length;
+      const questions = QUESTION_BANK[state.subject].questions;
+      const qObj = questions[state.currentIndex];
+      const total = questions.length;
 
-      document.getElementById('quizCounter').textContent = 'Soal ' + (idx + 1) + ' / ' + total;
-      document.getElementById('progressFill').style.width = (((idx + 1) / total) * 100) + '%';
-      document.getElementById('questionVisual').textContent = q.visual || '📘';
-      document.getElementById('questionText').textContent = (idx + 1) + '. ' + q.pertanyaan;
+      state.answeredCurrent = false;
 
-      var optionsList = document.getElementById('optionsList');
-      optionsList.innerHTML = '';
+      document.getElementById("quizProgressText").textContent = `Soal ${state.currentIndex + 1} / ${total}`;
+      document.getElementById("quizProgressBar").style.width = `${((state.currentIndex + 1) / total) * 100}%`;
 
-      var chosen = state.userAnswers[idx];
-      var isLocked = state.mode === 'belajar' && state.lockedQuestions[idx];
-      var letters = ['A', 'B', 'C'];
+      const scoreBadge = document.getElementById("quizScoreBadge");
+      if (state.mode === "belajar") {
+        scoreBadge.style.display = "inline-block";
+        scoreBadge.textContent = `⭐ Skor: ${state.score}`;
+      } else {
+        scoreBadge.style.display = "none";
+      }
 
-      for (var i = 0; i < letters.length; i++) {
-        (function(letter) {
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'option-btn';
-          if (chosen === letter) btn.classList.add('selected');
+      document.getElementById("questionText").innerHTML = qObj.question.replace(/\n/g, "<br>");
 
-          if (isLocked) {
-            if (letter === q.kunci) btn.classList.add('correct-reveal');
-            else if (chosen === letter && letter !== q.kunci) btn.classList.add('wrong-reveal');
+      const fbBox = document.getElementById("feedbackBox");
+      fbBox.className = "feedback-box";
+      fbBox.innerHTML = "";
+
+      const btnNext = document.getElementById("btnNextQuestion");
+      btnNext.style.display = "none";
+      btnNext.innerHTML = state.currentIndex === total - 1
+        ? '<span>🏁 LIHAT HASIL AKHIR</span>'
+        : '<span>SOAL BERIKUTNYA</span><span>➡️</span>';
+
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+
+      qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-letter">${LETTERS[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => handleSelectAnswer(idx);
+        container.appendChild(btn);
+      });
+    }
+
+    function handleSelectAnswer(selectedIdx) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const questions = QUESTION_BANK[state.subject].questions;
+      const qObj = questions[state.currentIndex];
+      const isCorrect = selectedIdx === qObj.answerIndex;
+
+      if (isCorrect) {
+        state.score += 5;
+        state.correctCount += 1;
+      } else {
+        state.wrongCount += 1;
+      }
+
+      state.userAnswers.push({
+        question: qObj.question,
+        options: qObj.options,
+        selectedIndex: selectedIdx,
+        answerIndex: qObj.answerIndex,
+        isCorrect: isCorrect,
+        explanation: qObj.explanation
+      });
+
+      const optionBtns = document.querySelectorAll("#optionsContainer .option-btn");
+      optionBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (state.mode === "belajar") {
+          if (idx === qObj.answerIndex) {
+            btn.classList.add("correct");
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.classList.add("wrong");
           }
-
-          btn.innerHTML = '<span class="option-letter">' + letter + '</span><span>' + q.pilihan[letter] + '</span>';
-          btn.onclick = function() { handleSelectAnswer(letter); };
-          optionsList.appendChild(btn);
-        })(letters[i]);
-      }
-
-      var fbBox = document.getElementById('feedbackBox');
-      if (isLocked && chosen) {
-        fbBox.style.display = 'block';
-        if (chosen === q.kunci) {
-          fbBox.className = 'feedback-box correct';
-          document.getElementById('feedbackTitle').innerHTML = '🌟 Hebat! Jawabanmu benar! (+5 Poin)';
-          document.getElementById('feedbackDesc').textContent = q.pembahasan;
         } else {
-          fbBox.className = 'feedback-box wrong';
-          document.getElementById('feedbackTitle').innerHTML = '💪 Tetap semangat! Ayo belajar lagi!';
-          document.getElementById('feedbackDesc').innerHTML = 'Jawaban yang benar adalah <strong>' + q.kunci + '. ' + q.pilihan[q.kunci] + '</strong>.<br>' + q.pembahasan;
+          if (idx === selectedIdx) {
+            btn.classList.add("selected-neutral");
+          }
+        }
+      });
+
+      const fbBox = document.getElementById("feedbackBox");
+      if (state.mode === "belajar") {
+        document.getElementById("quizScoreBadge").textContent = `⭐ Skor: ${state.score}`;
+        if (isCorrect) {
+          playSoundCorrect();
+          fbBox.className = "feedback-box show is-correct";
+          fbBox.innerHTML = `<strong>🌟 Hebat! Jawabanmu benar! (+5 Poin)</strong><br>${qObj.explanation}`;
+        } else {
+          playSoundWrong();
+          fbBox.className = "feedback-box show is-wrong";
+          fbBox.innerHTML = `<strong>💪 Hampir tepat! Jawaban yang benar adalah ${LETTERS[qObj.answerIndex]}. ${qObj.options[qObj.answerIndex]}</strong><br>${qObj.explanation}`;
         }
       } else {
-        fbBox.style.display = 'none';
+        playTone(480, 0.08);
+        fbBox.className = "feedback-box show is-correct";
+        fbBox.innerHTML = `✅ Jawaban <strong>${LETTERS[selectedIdx]}</strong> sudah tersimpan. Tekan tombol di bawah untuk lanjut!`;
       }
 
-      document.getElementById('btnPrev').style.visibility = idx === 0 ? 'hidden' : 'visible';
-      var btnNext = document.getElementById('btnNext');
-      if (idx === total - 1) {
-        btnNext.textContent = '🏁 Selesai Kuis';
-        btnNext.className = 'btn btn-green';
-      } else {
-        btnNext.textContent = 'Berikutnya ➡️';
-        btnNext.className = 'btn btn-blue';
-      }
-      updateQuestionMap();
+      document.getElementById("btnNextQuestion").style.display = "flex";
     }
 
-    function handleSelectAnswer(letter) {
-      var idx = state.currentIndex;
-      var q = state.questions[idx];
-      if (state.mode === 'belajar' && state.lockedQuestions[idx]) return;
-
-      state.userAnswers[idx] = letter;
-      if (state.mode === 'belajar') {
-        state.lockedQuestions[idx] = true;
-        if (letter === q.kunci) playSoundCorrect(); else playSoundWrong();
-      } else {
-        playSoundClick();
-      }
-      renderQuestion();
-    }
-
-    function prevQuestion() { if (state.currentIndex > 0) { playSoundClick(); state.currentIndex--; renderQuestion(); } }
     function nextQuestion() {
-      if (state.currentIndex < state.questions.length - 1) { playSoundClick(); state.currentIndex++; renderQuestion(); }
-      else openConfirmModal();
+      const total = QUESTION_BANK[state.subject].questions.length;
+      if (state.currentIndex < total - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
     }
 
-    function openConfirmModal() {
-      playSoundClick();
-      var total = state.questions.length;
-      var answered = Object.keys(state.userAnswers).length;
-      var unanswered = total - answered;
-      document.getElementById('confirmModalText').innerHTML = unanswered > 0
-        ? 'Masih ada <strong>' + unanswered + ' soal</strong> yang belum dijawab. Apakah kamu yakin ingin mengakhiri kuis?'
-        : 'Hebat! Semua <strong>' + total + ' soal</strong> sudah kamu jawab. Siap melihat nilaimu?';
-      document.getElementById('confirmModal').classList.add('open');
-    }
-
-    function closeConfirmModal() { playSoundClick(); document.getElementById('confirmModal').classList.remove('open'); }
-
+    // =========================================================================
+    // HASIL AKHIR & PEMBAHASAN
+    // =========================================================================
     function finishQuiz() {
-      closeConfirmModal();
-      playSoundWin();
+      const elapsedSec = Math.max(1, Math.round((Date.now() - state.startTime) / 1000));
+      const mins = String(Math.floor(elapsedSec / 60)).padStart(2, "0");
+      const secs = String(elapsedSec % 60).padStart(2, "0");
+      const durationStr = `${mins}:${secs}`;
 
-      var correctCount = 0;
-      for (var i = 0; i < state.questions.length; i++) {
-        if (state.userAnswers[i] === state.questions[i].kunci) correctCount++;
+      const finalScore = state.score;
+      let predicate = "";
+      let stars = "";
+      let trophy = "🏆";
+
+      if (finalScore >= 90) {
+        predicate = "Bintang Emas – Hebat Sekali!";
+        stars = "⭐⭐⭐⭐⭐";
+        trophy = "👑";
+      } else if (finalScore >= 75) {
+        predicate = "Bintang Perak – Pintar & Teliti!";
+        stars = "⭐⭐⭐⭐";
+        trophy = "🏆";
+      } else if (finalScore >= 60) {
+        predicate = "Bintang Perunggu – Terus Berlatih!";
+        stars = "⭐⭐⭐";
+        trophy = "🎖️";
+      } else {
+        predicate = "Pejuang Cilik – Ayo Coba Lagi!";
+        stars = "⭐⭐";
+        trophy = "🚀";
       }
 
-      var total = state.questions.length;
-      var wrongCount = total - correctCount;
-      var score = correctCount * 5;
-      var percent = Math.round((correctCount / total) * 100);
+      document.getElementById("resultTrophy").textContent = trophy;
+      document.getElementById("resultPredicate").textContent = predicate;
+      document.getElementById("resultStars").textContent = stars;
+      document.getElementById("resultStudentInfo").textContent = `${state.studentName} • ${QUESTION_BANK[state.subject].title}`;
+      document.getElementById("resultScoreNumber").textContent = finalScore;
+      document.getElementById("statCorrect").textContent = state.correctCount;
+      document.getElementById("statWrong").textContent = state.wrongCount;
+      document.getElementById("statDuration").textContent = durationStr;
 
-      var badgeIcon, badgeTitle, stars, motivation;
-      if (score >= 90) { badgeIcon = '👑'; badgeTitle = 'Bintang Emas – Hebat Sekali!'; stars = '⭐⭐⭐⭐⭐'; motivation = 'Luar biasa! Kamu menguasai materi ' + state.selectedSubject + ' dengan sangat baik!'; }
-      else if (score >= 80) { badgeIcon = '🥈'; badgeTitle = 'Bintang Perak – Pintar!'; stars = '⭐⭐⭐⭐'; motivation = 'Pintar sekali! Sedikit lagi menuju nilai sempurna, terus pertahankan!'; }
-      else if (score >= 70) { badgeIcon = '🥉'; badgeTitle = 'Bintang Perunggu – Bagus!'; stars = '⭐⭐⭐'; motivation = 'Bagus! Ayo baca pembahasannya agar pemahamanmu semakin mantap!'; }
-      else if (score >= 60) { badgeIcon = '🌟'; badgeTitle = 'Bintang Semangat – Terus Berlatih!'; stars = '⭐⭐'; motivation = 'Terus berlatih ya! Kamu pasti bisa mendapatkan nilai yang lebih tinggi!'; }
-      else { badgeIcon = '🦸‍♂️'; badgeTitle = 'Pejuang Cilik – Jangan Menyerah!'; stars = '⭐'; motivation = 'Jangan menyerah! Yuk lihat pembahasan soal dan coba bermain lagi!'; }
+      saveRecord({
+        name: state.studentName,
+        subject: QUESTION_BANK[state.subject].title,
+        mode: state.mode === "belajar" ? "Belajar" : "Tantangan",
+        score: finalScore,
+        correct: state.correctCount,
+        duration: durationStr,
+        timestamp: new Date().toLocaleString("id-ID")
+      });
 
-      document.getElementById('resBadgeIcon').textContent = badgeIcon;
-      document.getElementById('resBadgeTitle').textContent = badgeTitle;
-      document.getElementById('resStars').textContent = stars;
-      document.getElementById('resScore').textContent = score;
-      document.getElementById('resStudentInfo').textContent = state.student.nama + ' • Kelas ' + state.student.kelas + ' (No. ' + state.student.absen + ')';
-      document.getElementById('resSubjectInfo').textContent = 'Mata Pelajaran: ' + state.selectedSubject + ' (' + (state.mode === 'belajar' ? 'Mode Belajar' : 'Mode Tantangan') + ')';
-      document.getElementById('resCorrect').textContent = correctCount;
-      document.getElementById('resWrong').textContent = wrongCount;
-      document.getElementById('resPercent').textContent = percent + '%';
-      document.getElementById('resMotivation').textContent = motivation;
+      showScreen("screenResult");
+      playSoundFanfare();
+      if (finalScore >= 75) launchConfetti();
+    }
 
-      var statusId = state.selectedSubject === 'Bahasa Indonesia' ? 'status-bindo' : 'status-pancasila';
-      var statusEl = document.getElementById(statusId);
-      if (statusEl) {
-        statusEl.textContent = 'Selesai • Nilai: ' + score;
-        statusEl.className = 'status-badge status-done';
-      }
+    function openReview() {
+      const list = document.getElementById("reviewList");
+      list.innerHTML = "";
 
+      state.userAnswers.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = `review-item ${item.isCorrect ? "rev-ok" : "rev-no"}`;
+        div.innerHTML = `
+          <div style="font-weight:900; color:var(--primary-dark);">
+            ${item.isCorrect ? "✅" : "❌"} Soal ${idx + 1}
+          </div>
+          <div style="font-weight:800;">${item.question.replace(/\n/g, "<br>")}</div>
+          <div>Jawabanmu: <strong>${LETTERS[item.selectedIndex]}. ${item.options[item.selectedIndex]}</strong></div>
+          ${!item.isCorrect ? `<div style="color:var(--green-dark);">Jawaban Benar: <strong>${LETTERS[item.answerIndex]}. ${item.options[item.answerIndex]}</strong></div>` : ""}
+          <div style="background:#FFFFFF; padding:8px; border-radius:10px; font-size:0.82rem; color:var(--text-muted);">
+            💡 ${item.explanation}
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      showScreen("screenReview");
+    }
+
+    // =========================================================================
+    // REKAP NILAI GURU (LOCAL STORAGE & CSV)
+    // =========================================================================
+    function getRecords() {
       try {
-        var records = JSON.parse(localStorage.getItem('kuis_ceria_records') || '[]');
-        records.unshift({
-          waktu: new Date().toLocaleString('id-ID'),
-          absen: state.student.absen,
-          nama: state.student.nama,
-          kelas: state.student.kelas,
-          mapel: state.selectedSubject,
-          mode: state.mode === 'belajar' ? 'Belajar' : 'Tantangan',
-          benar: correctCount,
-          nilai: score
-        });
-        localStorage.setItem('kuis_ceria_records', JSON.stringify(records));
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveRecord(record) {
+      try {
+        const records = getRecords();
+        records.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
       } catch (e) {}
-
-      goToScreen('screen-result');
     }
 
-    function retryQuiz() { startQuiz(true); }
-
-    function showReview() {
-      var container = document.getElementById('reviewContainer');
-      container.innerHTML = '';
-      for (var idx = 0; idx < state.questions.length; idx++) {
-        var q = state.questions[idx];
-        var userAns = state.userAnswers[idx];
-        var isCorrect = userAns === q.kunci;
-        var item = document.createElement('div');
-        item.className = 'review-item ' + (isCorrect ? 'is-correct' : 'is-wrong');
-        item.innerHTML =
-          '<div style="font-weight: 800; margin-bottom: 6px; color: ' + (isCorrect ? 'var(--fresh-green-dark)' : 'var(--soft-red-dark)') + ';">' +
-            (isCorrect ? '✅ Benar' : '❌ Perlu Belajar Lagi') + ' • Soal ' + (idx + 1) +
-          '</div>' +
-          '<div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; white-space: pre-line;">' + q.visual + ' ' + q.pertanyaan + '</div>' +
-          '<div style="font-size: 0.95rem; margin-bottom: 4px;">Jawabanmu: <strong>' + (userAns ? (userAns + '. ' + q.pilihan[userAns]) : 'Tidak dijawab') + '</strong></div>' +
-          '<div style="font-size: 0.95rem; color: var(--fresh-green-dark); margin-bottom: 8px;">Jawaban Benar: <strong>' + q.kunci + '. ' + q.pilihan[q.kunci] + '</strong></div>' +
-          '<div style="background: #F8FAFC; padding: 10px; border-radius: 10px; font-size: 0.9rem; color: var(--text-muted);">' +
-            '💡 <strong>Penjelasan:</strong> ' + q.pembahasan +
-          '</div>';
-        container.appendChild(item);
-      }
-      goToScreen('screen-review');
+    function openTeacherGate() {
+      renderTeacherTable();
+      showScreen("screenTeacher");
     }
 
-    function openGuruLogin() {
-      document.getElementById('guruPinField').value = '';
-      document.getElementById('guruLoginModal').classList.add('open');
-    }
-
-    function verifyGuruPin() {
-      var pin = document.getElementById('guruPinField').value.trim();
-      if (pin === '123456') {
-        document.getElementById('guruLoginModal').classList.remove('open');
-        renderGuruTable();
-        goToScreen('screen-guru');
-      } else {
-        alert('PIN salah! PIN default adalah 123456.');
-      }
-    }
-
-    function renderGuruTable() {
-      var records = [];
-      try { records = JSON.parse(localStorage.getItem('kuis_ceria_records') || '[]'); } catch (e) {}
-      var tbody = document.getElementById('guruTableBody');
+    function renderTeacherTable() {
+      const records = getRecords();
+      const tbody = document.getElementById("teacherTableBody");
       if (records.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; padding:16px; color:#64748B;">Belum ada data pengerjaan di perangkat ini.</td></tr>';
-      } else {
-        var rows = '';
-        for (var i = 0; i < records.length; i++) {
-          var r = records[i];
-          var mapel = r.mapel || 'Pendidikan Pancasila';
-          rows += '<tr><td>' + r.waktu + '</td><td>' + r.absen + '</td><td><strong>' + r.nama + '</strong></td><td>' + r.kelas + '</td><td>' + mapel + '</td><td>' + r.mode + '</td><td>' + r.benar + '/20</td><td><strong>' + r.nilai + '</strong></td></tr>';
-        }
-        tbody.innerHTML = rows;
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Belum ada data pengerjaan siswa.</td></tr>';
+        return;
       }
+
+      tbody.innerHTML = records.map((r, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${escapeHtml(r.name)}</strong></td>
+          <td>${escapeHtml(r.subject)}</td>
+          <td>${escapeHtml(r.mode)}</td>
+          <td><strong>${r.score}</strong></td>
+          <td>${escapeHtml(r.duration)}</td>
+        </tr>
+      `).join("");
     }
 
-    function downloadGuruCSV() {
-      var records = [];
-      try { records = JSON.parse(localStorage.getItem('kuis_ceria_records') || '[]'); } catch (e) {}
-      var csvLines = ['Waktu,NoAbsen,NamaSiswa,Kelas,MataPelajaran,Mode,Benar,Nilai'];
-      for (var i = 0; i < records.length; i++) {
-        var r = records[i];
-        var mapel = r.mapel || 'Pendidikan Pancasila';
-        csvLines.push('"' + r.waktu + '","' + r.absen + '","' + r.nama + '","' + r.kelas + '","' + mapel + '","' + r.mode + '",' + r.benar + ',' + r.nilai);
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function exportCSV() {
+      const records = getRecords();
+      if (records.length === 0) {
+        alert("Belum ada data nilai siswa untuk diunduh.");
+        return;
       }
-      var csv = csvLines.join('\n');
-      var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      var a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'Rekap_Nilai_Kuis_Kelas2.csv';
+
+      let csv = "No,Nama Siswa,Mata Pelajaran,Mode,Nilai Akhir,Jumlah Benar,Waktu Pengerjaan,Tanggal\n";
+      records.forEach((r, i) => {
+        csv += `${i + 1},"${r.name.replace(/"/g, '""')}","${r.subject}","${r.mode}",${r.score},${r.correct},"${r.duration}","${r.timestamp}"\n`;
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Rekap_Nilai_Kuis_Ceria_Kelas2_SDN014.csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function clearTeacherRecords() {
+      if (confirm("Yakin ingin menghapus seluruh riwayat nilai siswa di perangkat ini?")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderTeacherTable();
+      }
+    }
+
+    // =========================================================================
+    // EFEK CONFETTI PERAYAAN
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#FACC15", "#22C55E", "#3B82F6", "#EF4444", "#A855F7", "#FB923C"];
+      const pieces = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2.5,
+        speedX: Math.random() * 2 - 1,
+        angle: Math.random() * 360
+      }));
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 150) {
+          requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animate();
     }
   </script>
 </body>
