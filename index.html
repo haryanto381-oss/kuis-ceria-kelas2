@@ -650,7 +650,7 @@
 
       <div style="background:#FEFCE8; border:2px dashed #FACC15; border-radius:16px; padding:14px; font-size:0.92rem; line-height:1.5; color:#713F12; font-weight:700; text-align:center;">
         Halo anak-anak hebat Kelas 2! 🌟<br>
-        Ayo berlatih soal <strong>Pendidikan Pancasila</strong>, <strong>Bahasa Indonesia</strong>, dan <strong>Matematika</strong> sambil mengumpulkan bintang!
+        Ayo berlatih soal <strong>Pendidikan Pancasila</strong>, <strong>Bahasa Indonesia</strong>, <strong>Matematika</strong>, dan <strong>PAIBP</strong> sambil mengumpulkan bintang!
       </div>
 
       <button type="button" class="btn-primary" onclick="goToSetup()">
@@ -711,6 +711,14 @@
             <div>
               <div style="font-weight:900; font-size:1.05rem;">Matematika</div>
               <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Bilangan 100, Tambah Kurang, Bangun & Ukur (20 Soal)</div>
+            </div>
+          </div>
+
+          <div class="subject-card" id="subPaibp" onclick="selectSubject('paibp')">
+            <div class="subject-icon" style="background:#FEF3C7;">🕌</div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">Pendidikan Agama Islam (PAIBP)</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Surah An-Nas, Asmaulhusna, Akhlak & Wudu-Azan (20 Soal)</div>
             </div>
           </div>
         </div>
@@ -856,7 +864,7 @@
 
   <script>
     // =========================================================================
-    // BANK SOAL LENGKAP: PENDIDIKAN PANCASILA (20) + B. INDONESIA (20) + MATEMATIKA (20)
+    // BANK SOAL LENGKAP: PANCASILA (20) + B. INDONESIA (20) + MATEMATIKA (20) + PAIBP (20)
     // =========================================================================
     const QUESTION_BANK = {
       pancasila: {
@@ -1298,6 +1306,153 @@
             explanation: "15 cm lebih besar daripada 5 cm, maka pensil lebih panjang daripada penghapus."
           }
         ]
+      },
+
+      paibp: {
+        title: "Pendidikan Agama Islam (PAIBP)",
+        icon: "🕌",
+        questions: [
+          {
+            id: "PAI01",
+            question: "📖 Surah An-Nas merupakan surah ke-114 dalam Al-Qur'an yang artinya ....",
+            options: ["Manusia", "Waktu Subuh", "Pertolongan"],
+            answerIndex: 0,
+            explanation: "Surah An-Nas artinya 'Manusia' dan terdiri atas 6 ayat."
+          },
+          {
+            id: "PAI02",
+            question: "🤲 Dalam Surah An-Nas, umat Islam diajarkan untuk memohon perlindungan hanya kepada ....",
+            options: ["Malaikat", "Allah Swt.", "Sesama manusia"],
+            answerIndex: 1,
+            explanation: "Surah An-Nas mengajarkan kita berlindung kepada Allah Swt. dari kejahatan bisikan setan."
+          },
+          {
+            id: "PAI03",
+            question: "🔢 Jumlah ayat pada Surah An-Nas adalah ....",
+            options: ["4 ayat", "5 ayat", "6 ayat"],
+            answerIndex: 2,
+            explanation: "Surah An-Nas terdiri atas 6 ayat dan tergolong surah Makkiyah."
+          },
+          {
+            id: "PAI04",
+            question: "✍️ Huruf hijaiyah yang dapat disambung dengan huruf sesudahnya di awal maupun di tengah kata adalah ....",
+            options: ["Alif (ا)", "Ba (ب)", "Wau (و)"],
+            answerIndex: 1,
+            explanation: "Huruf Ba (ب) dapat disambung di awal, tengah, dan akhir, sedangkan Alif dan Wau tidak bisa disambung dengan huruf sesudahnya."
+          },
+          {
+            id: "PAI05",
+            question: "🔤 Jika huruf ك - ت - ب disambung dan diberi harakat fathah semua, maka dibaca ....",
+            options: ["Kataba", "Kutiba", "Kitabu"],
+            answerIndex: 0,
+            explanation: "Huruf Kaf, Ta, dan Ba yang berharakat fathah (a) dibaca 'Kataba' (كَتَبَ)."
+          },
+          {
+            id: "PAI06",
+            question: "✨ Asmaulhusna artinya nama-nama Allah Swt. yang ....",
+            options: ["Banyak dan rahasia", "Baik dan indah", "Panjang dan sulit"],
+            answerIndex: 1,
+            explanation: "Asmaulhusna berarti nama-nama Allah Swt. yang baik dan indah, berjumlah 99 nama."
+          },
+          {
+            id: "PAI07",
+            question: "🛡️ Asmaulhusna 'Al-Hafiz' memiliki arti bahwa Allah Swt. Maha ....",
+            options: ["Memelihara / Menjaga", "Melindungi", "Mengetahui"],
+            answerIndex: 0,
+            explanation: "Al-Hafiz artinya Allah Maha Memelihara seluruh makhluk dan alam semesta."
+          },
+          {
+            id: "PAI08",
+            question: "🏰 Asmaulhusna 'Al-Wali' artinya Allah Swt. Maha ....",
+            options: ["Melihat", "Melindungi", "Mendengar"],
+            answerIndex: 1,
+            explanation: "Al-Wali artinya Allah Maha Melindungi hamba-hamba-Nya yang beriman."
+          },
+          {
+            id: "PAI09",
+            question: "🧠 Asmaulhusna 'Al-Alim' artinya Allah Swt. Maha ....",
+            options: ["Mengetahui segala sesuatu", "Menciptakan", "Pengasih"],
+            answerIndex: 0,
+            explanation: "Al-Alim artinya Allah Maha Mengetahui segala sesuatu, baik yang tampak maupun tersembunyi."
+          },
+          {
+            id: "PAI10",
+            question: "👁️ Walaupun kita berada di tempat sepi tanpa ada orang yang melihat, kita tidak boleh berbuat curang karena Allah memiliki sifat ....",
+            options: ["Al-Khabir (Maha Teliti / Waspada)", "Al-Malik (Maha Merajai)", "Al-Quddus (Maha Suci)"],
+            answerIndex: 0,
+            explanation: "Al-Khabir berarti Allah Maha Teliti dan mengetahui setiap perbuatan sekecil apa pun."
+          },
+          {
+            id: "PAI11",
+            question: "💖 Contoh perilaku menyayangi sesama teman di sekolah adalah ....",
+            options: ["Mengejek teman yang salah menjawab", "Menjenguk teman yang sedang sakit", "Merebut bekal makanan teman"],
+            answerIndex: 1,
+            explanation: "Menjenguk dan mendoakan teman yang sakit adalah wujud akhlak terpuji menyayangi sesama."
+          },
+          {
+            id: "PAI12",
+            question: "🤝 Sikap empati ketika melihat teman lupa membawa pensil saat ujian adalah ....",
+            options: ["Membiarkannya menangis", "Meminjamkan pensil cadangan dengan ikhlas", "Menertawakannya di depan kelas"],
+            answerIndex: 1,
+            explanation: "Empati berarti ikut merasakan kesulitan orang lain dan tergerak untuk membantunya."
+          },
+          {
+            id: "PAI13",
+            question: "🗣️ Bertutur kata yang lembut dan tidak berteriak kepada orang tua maupun guru disebut sikap ....",
+            options: ["Sombong", "Santun", "Penakut"],
+            answerIndex: 1,
+            explanation: "Santun adalah berkata lembut dan bertingkah laku sopan kepada siapa saja."
+          },
+          {
+            id: "PAI14",
+            question: "🌟 Jujur artinya berkata dan berbuat sesuai dengan ....",
+            options: ["Keinginan sendiri", "Kenyataan yang sebenarnya", "Cerita khayalan"],
+            answerIndex: 1,
+            explanation: "Jujur berarti lurus hati, tidak berbohong, dan menyampaikan kebenaran apa adanya."
+          },
+          {
+            id: "PAI15",
+            question: "📢 Panggilan untuk memberitahukan bahwa waktu salat fardu telah tiba disebut ....",
+            options: ["Ikamah", "Azan", "Takbir"],
+            answerIndex: 1,
+            explanation: "Azan adalah panggilan bagi umat Islam untuk menunaikan salat fardu berjamaah."
+          },
+          {
+            id: "PAI16",
+            question: "🕌 Tanda bahwa salat berjamaah akan segera dimulai adalah dikumandangkannya ....",
+            options: ["Azan", "Ikamah", "Salawat"],
+            answerIndex: 1,
+            explanation: "Ikamah dikumandangkan sesaat sebelum imam memulai salat berjamaah."
+          },
+          {
+            id: "PAI17",
+            question: "💧 Sebelum melaksanakan salat, umat Islam wajib bersuci terlebih dahulu dengan cara ....",
+            options: ["Mencuci tangan saja", "Berwudu", "Berkumur saja"],
+            answerIndex: 1,
+            explanation: "Berwudu adalah syarat sah salat untuk menyucikan diri dari hadas kecil."
+          },
+          {
+            id: "PAI18",
+            question: "🤲 Salat fardu sehari semalam berjumlah 5 waktu dengan total keseluruhan ....",
+            options: ["15 rakaat", "17 rakaat", "20 rakaat"],
+            answerIndex: 1,
+            explanation: "Subuh (2) + Zuhur (4) + Asar (4) + Magrib (3) + Isya (4) = 17 rakaat."
+          },
+          {
+            id: "PAI19",
+            question: "🌅 Salat fardu yang dikerjakan pada pagi hari sebelum matahari terbit dan berjumlah 2 rakaat adalah salat ....",
+            options: ["Subuh", "Zuhur", "Asar"],
+            answerIndex: 0,
+            explanation: "Salat Subuh dikerjakan pada waktu fajar/pagi hari sebanyak 2 rakaat."
+          },
+          {
+            id: "PAI20",
+            question: "🌊 Nabi Nuh a.s. dikenal sebagai nabi yang sangat sabar dan gigih berdakwah. Atas perintah Allah Swt., Nabi Nuh a.s. membuat .... untuk menyelamatkan umat yang beriman dari banjir besar.",
+            options: ["Istana batu", "Kapal besar (bahtera)", "Jembatan kayu"],
+            answerIndex: 1,
+            explanation: "Nabi Nuh a.s. membuat kapal besar atas petunjuk Allah Swt. untuk menyelamatkan kaum beriman dan pasangan hewan dari banjir bandang."
+          }
+        ]
       }
     };
 
@@ -1420,6 +1575,7 @@
       document.getElementById("subPancasila").classList.toggle("selected", subject === "pancasila");
       document.getElementById("subIndonesia").classList.toggle("selected", subject === "indonesia");
       document.getElementById("subMatematika").classList.toggle("selected", subject === "matematika");
+      document.getElementById("subPaibp").classList.toggle("selected", subject === "paibp");
       playTone(520, 0.08);
     }
 
