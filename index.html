@@ -650,7 +650,7 @@
 
       <div style="background:#FEFCE8; border:2px dashed #FACC15; border-radius:16px; padding:14px; font-size:0.92rem; line-height:1.5; color:#713F12; font-weight:700; text-align:center;">
         Halo anak-anak hebat Kelas 2! 🌟<br>
-        Ayo berlatih soal <strong>Pendidikan Pancasila</strong>, <strong>Bahasa Indonesia</strong>, <strong>Matematika</strong>, dan <strong>PAIBP</strong> sambil mengumpulkan bintang!
+        Ayo berlatih soal <strong>Pendidikan Pancasila</strong>, <strong>Bahasa Indonesia</strong>, <strong>Matematika</strong>, <strong>PAIBP</strong>, dan <strong>PJOK</strong> sambil mengumpulkan bintang!
       </div>
 
       <button type="button" class="btn-primary" onclick="goToSetup()">
@@ -719,6 +719,14 @@
             <div>
               <div style="font-weight:900; font-size:1.05rem;">Pendidikan Agama Islam (PAIBP)</div>
               <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Surah An-Nas, Asmaulhusna, Akhlak & Wudu-Azan (20 Soal)</div>
+            </div>
+          </div>
+
+          <div class="subject-card" id="subPjok" onclick="selectSubject('pjok')">
+            <div class="subject-icon" style="background:#FFEDD5;">⚽</div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">PJOK (Olahraga & Kesehatan)</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Gerak Lokomotor, Nonlokomotor, Manipulatif & Senam (20 Soal)</div>
             </div>
           </div>
         </div>
@@ -864,7 +872,7 @@
 
   <script>
     // =========================================================================
-    // BANK SOAL LENGKAP: PANCASILA (20) + B. INDONESIA (20) + MATEMATIKA (20) + PAIBP (20)
+    // BANK SOAL LENGKAP: PANCASILA (20) + B. INDONESIA (20) + MATEMATIKA (20) + PAIBP (20) + PJOK (20)
     // =========================================================================
     const QUESTION_BANK = {
       pancasila: {
@@ -1453,6 +1461,153 @@
             explanation: "Nabi Nuh a.s. membuat kapal besar atas petunjuk Allah Swt. untuk menyelamatkan kaum beriman dan pasangan hewan dari banjir bandang."
           }
         ]
+      },
+
+      pjok: {
+        title: "PJOK (Olahraga & Kesehatan)",
+        icon: "⚽",
+        questions: [
+          {
+            id: "PJ01",
+            question: "🏃 Gerakan tubuh yang menyebabkan tubuh berpindah tempat dari satu titik ke titik lain disebut gerak dasar ....",
+            options: ["Lokomotor", "Nonlokomotor", "Manipulatif"],
+            answerIndex: 0,
+            explanation: "Gerak lokomotor adalah gerak berpindah tempat, seperti berjalan, berlari, melompat, dan meloncat."
+          },
+          {
+            id: "PJ02",
+            question: "🚶 Berikut ini yang merupakan contoh gerak dasar lokomotor adalah ....",
+            options: ["Membungkukkan badan di tempat", "Berlari dan melompat ke depan", "Memutar kepala ke kiri dan kanan"],
+            answerIndex: 1,
+            explanation: "Berlari dan melompat membuat tubuh berpindah tempat sehingga termasuk gerak lokomotor."
+          },
+          {
+            id: "PJ03",
+            question: "🐸 Gerakan melompat yang dilakukan dengan tolakan menggunakan KEDUA kaki secara bersamaan disebut ....",
+            options: ["Berjalan cepat", "Meloncat (seperti katak)", "Berlari zig-zag"],
+            answerIndex: 1,
+            explanation: "Melompat menggunakan tumpuan satu kaki, sedangkan meloncat menggunakan tumpuan dua kaki secara bersama-sama."
+          },
+          {
+            id: "PJ04",
+            question: "🦶 Saat mendarat setelah melakukan gerakan melompat atau meloncat, kedua lutut sebaiknya .... agar tidak cedera.",
+            options: ["Diluruskan kaku", "Ditekuk sedikit (mengeper)", "Disilangkan"],
+            answerIndex: 1,
+            explanation: "Menekuk lutut sedikit saat mendarat berguna untuk meredam benturan sehingga kaki aman dari cedera."
+          },
+          {
+            id: "PJ05",
+            question: "🧘 Gerakan yang dilakukan DI TEMPAT tanpa berpindah posisi disebut gerak dasar ....",
+            options: ["Lokomotor", "Nonlokomotor", "Manipulatif"],
+            answerIndex: 1,
+            explanation: "Gerak nonlokomotor adalah aktivitas gerak tubuh tanpa berpindah tempat, seperti mengayun, menekuk, dan memutar."
+          },
+          {
+            id: "PJ06",
+            question: "🙆 Contoh gerak dasar nonlokomotor saat melakukan pemanasan adalah ....",
+            options: ["Berlari mengelilingi lapangan", "Mengayun lengan dan memutar pinggang", "Melompati rintangan kardus"],
+            answerIndex: 1,
+            explanation: "Mengayun lengan dan memutar pinggang dilakukan di tempat tanpa berpindah posisi."
+          },
+          {
+            id: "PJ07",
+            question: "🦩 Berdiri tegak dengan mengangkat satu kaki ke belakang sambil merentangkan kedua tangan berguna untuk melatih ....",
+            options: ["Kecepatan lari", "Keseimbangan tubuh", "Kekuatan pukulan"],
+            answerIndex: 1,
+            explanation: "Sikap kapal terbang atau berdiri satu kaki melatih keseimbangan statis tubuh."
+          },
+          {
+            id: "PJ08",
+            question: "⚽ Gerak dasar yang melibatkan penggunaan alat atau benda seperti bola dan raket disebut gerak ....",
+            options: ["Lokomotor", "Nonlokomotor", "Manipulatif"],
+            answerIndex: 2,
+            explanation: "Gerak manipulatif adalah keterampilan menggerakkan atau mengendalikan objek/alat, misalnya melempar, menangkap, dan menendang bola."
+          },
+          {
+            id: "PJ09",
+            question: "🏀 Berikut ini yang termasuk contoh gerak dasar manipulatif adalah ....",
+            options: ["Melempar dan menangkap bola", "Berjalan mundur", "Menekuk lutut"],
+            answerIndex: 0,
+            explanation: "Melempar dan menangkap bola menggunakan objek berupa bola sehingga termasuk gerak manipulatif."
+          },
+          {
+            id: "PJ10",
+            question: "👀 Saat akan menangkap bola yang dilempar teman, arah pandangan mata kita harus tertuju ke ....",
+            options: ["Tanah di bawah kaki", "Arah datangnya bola", "Teman di samping"],
+            answerIndex: 1,
+            explanation: "Memfokuskan pandangan ke arah datangnya bola membantu tangan siap menangkap bola dengan tepat."
+          },
+          {
+            id: "PJ11",
+            question: "⚽ Bagian kaki yang paling sering digunakan untuk menendang bola ke arah teman (mengoper jarak dekat) agar akurat adalah kaki bagian ....",
+            options: ["Tumit", "Dalam", "Telapak kaki"],
+            answerIndex: 1,
+            explanation: "Menendang dengan kaki bagian dalam membuat arah bola lebih terkontrol dan akurat."
+          },
+          {
+            id: "PJ12",
+            question: "🤸 Sebelum melakukan kegiatan olahraga atau senam, kita wajib melakukan .... terlebih dahulu.",
+            options: ["Pendinginan", "Pemanasan (warming up)", "Makan makanan berat"],
+            answerIndex: 1,
+            explanation: "Pemanasan menyiapkan otot dan sendi tubuh serta mencegah terjadinya kram atau cedera saat berolahraga."
+          },
+          {
+            id: "PJ13",
+            question: "🪑 Sikap duduk yang benar saat menulis atau belajar di kursi agar tulang punggung tetap sehat adalah ....",
+            options: ["Membungkuk ke depan meja", "Duduk tegak dan punggung bersandar rapi", "Miring ke kiri atau kanan"],
+            answerIndex: 1,
+            explanation: "Duduk dengan posisi punggung tegak menjaga pertumbuhan tulang belakang tetap lurus dan sehat."
+          },
+          {
+            id: "PJ14",
+            question: "🚶‍♀️ Saat berjalan tegak ke depan, posisi pandangan mata yang benar adalah menghadap ke ....",
+            options: ["Bawah melihat sepatu", "Depan lurus", "Atas melihat awan"],
+            answerIndex: 1,
+            explanation: "Pandangan lurus ke depan menjaga keseimbangan dan menghindari menabrak rintangan di depan."
+          },
+          {
+            id: "PJ15",
+            question: "🤸‍♂️ Alas empuk yang digunakan untuk melindungi tubuh saat melakukan senam lantai seperti berguling adalah ....",
+            options: ["Karpet tipis", "Matras", "Papan kayu"],
+            answerIndex: 1,
+            explanation: "Matras adalah kasur busa khusus olahraga senam untuk melindungi kepala dan punggung dari benturan lantai."
+          },
+          {
+            id: "PJ16",
+            question: "🎵 Gerakan senam yang dilakukan dengan mengikuti irama musik, ketukan, atau hitungan disebut senam ....",
+            options: ["Lantai", "Irama (aktivitas ritmik)", "Ketangkasan"],
+            answerIndex: 1,
+            explanation: "Senam irama memadukan gerakan tubuh yang indah dengan iringan musik atau hitungan berirama."
+          },
+          {
+            id: "PJ17",
+            question: "🏊‍♂️ Sebelum masuk ke dalam kolam renang, hal utama yang harus diperhatikan demi keselamatan adalah ....",
+            options: ["Langsung melompat ke kolam paling dalam", "Memilih kolam yang dangkal dan diawasi guru/orang dewasa", "Berlari-lari di pinggir kolam yang licin"],
+            answerIndex: 1,
+            explanation: "Anak-anak harus berlatih di kolam dangkal dan selalu dalam pengawasan guru atau orang dewasa."
+          },
+          {
+            id: "PJ18",
+            question: "🦷 Cara menjaga kebersihan gigi dan mulut yang benar adalah menyikat gigi minimal dua kali sehari, yaitu setelah sarapan dan ....",
+            options: ["Sebelum tidur malam", "Saat bangun siang", "Sebelum bermain bola"],
+            answerIndex: 0,
+            explanation: "Menyikat gigi sebelum tidur malam mencegah sisa makanan merusak gigi saat kita tidur."
+          },
+          {
+            id: "PJ19",
+            question: "🧼 Mencuci tangan dengan sabun dan air mengalir sangat penting dilakukan terutama ....",
+            options: ["Setelah memakai sepatu", "Sebelum makan dan setelah bermain/dari toilet", "Saat akan tidur siang saja"],
+            answerIndex: 1,
+            explanation: "Mencuci tangan pakai sabun membunuh kuman penyebab penyakit sebelum makanan masuk ke mulut."
+          },
+          {
+            id: "PJ20",
+            question: "🥗 Makanan yang sehat dan bergizi seimbang sangat dibutuhkan tubuh anak-anak agar ....",
+            options: ["Cepat mengantuk di kelas", "Tumbuh sehat, kuat, dan berenergi", "Mudah terserang penyakit"],
+            answerIndex: 1,
+            explanation: "Gizi seimbang (karbohidrat, protein, sayur, buah, dan air putih) membantu pertumbuhan dan daya tahan tubuh anak."
+          }
+        ]
       }
     };
 
@@ -1576,6 +1731,7 @@
       document.getElementById("subIndonesia").classList.toggle("selected", subject === "indonesia");
       document.getElementById("subMatematika").classList.toggle("selected", subject === "matematika");
       document.getElementById("subPaibp").classList.toggle("selected", subject === "paibp");
+      document.getElementById("subPjok").classList.toggle("selected", subject === "pjok");
       playTone(520, 0.08);
     }
 
