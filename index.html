@@ -617,10 +617,46 @@
       font-weight: 800;
       display: none;
     }
+
+    /* Dialog Konfirmasi & Notifikasi Kustom (Pengganti alert & confirm bawaan browser) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-backdrop.show {
+      display: flex;
+    }
+    .modal-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 3px solid #93C5FD;
+      padding: 20px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.25s ease;
+    }
   </style>
 </head>
 <body>
   <canvas id="confettiCanvas"></canvas>
+
+  <!-- MODAL NOTIFIKASI / KONFIRMASI -->
+  <div id="customModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div id="modalIcon" style="font-size:2.6rem; margin-bottom:8px;">ℹ️</div>
+      <div id="modalMessage" style="font-size:1rem; font-weight:800; color:var(--text-dark); line-height:1.45; margin-bottom:16px;"></div>
+      <div id="modalActions" style="display:flex; gap:10px; justify-content:center;"></div>
+    </div>
+  </div>
 
   <div class="app-container">
     <!-- TOP BAR -->
@@ -645,12 +681,12 @@
         <div class="hero-emoji">🦁📚✨</div>
         <h1 class="hero-title">KUIS CERIA KELAS 2 SD</h1>
         <div class="hero-subtitle">Siap Menghadapi ASAS 1 dengan Gembira!</div>
-        <div class="hero-meta">Kurikulum Merdeka (Fase A) • Semester 1</div>
+        <div class="hero-meta">Kurikulum Merdeka (Fase A) • Semester 1 • 7 Mata Pelajaran</div>
       </div>
 
       <div style="background:#FEFCE8; border:2px dashed #FACC15; border-radius:16px; padding:14px; font-size:0.92rem; line-height:1.5; color:#713F12; font-weight:700; text-align:center;">
         Halo anak-anak hebat Kelas 2! 🌟<br>
-        Ayo berlatih soal <strong>Pendidikan Pancasila</strong>, <strong>Bahasa Indonesia</strong>, <strong>Matematika</strong>, <strong>PAIBP</strong>, dan <strong>PJOK</strong> sambil mengumpulkan bintang!
+        Ayo berlatih soal <strong>Pendidikan Pancasila</strong>, <strong>Bahasa Indonesia</strong>, <strong>Matematika</strong>, <strong>PAIBP</strong>, <strong>PJOK</strong>, <strong>Seni Rupa</strong>, dan <strong>Bahasa Inggris</strong>!
       </div>
 
       <button type="button" class="btn-primary" onclick="goToSetup()">
@@ -727,6 +763,22 @@
             <div>
               <div style="font-weight:900; font-size:1.05rem;">PJOK (Olahraga & Kesehatan)</div>
               <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Gerak Lokomotor, Nonlokomotor, Manipulatif & Senam (20 Soal)</div>
+            </div>
+          </div>
+
+          <div class="subject-card" id="subSenirupa" onclick="selectSubject('senirupa')">
+            <div class="subject-icon" style="background:#FCE7F3;">🎨</div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">Seni Rupa</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Warna Primer-Sekunder, Garis, Bentuk, Kolase & Motif (20 Soal)</div>
+            </div>
+          </div>
+
+          <div class="subject-card" id="subInggris" onclick="selectSubject('inggris')">
+            <div class="subject-icon" style="background:#E0E7FF;">🇬🇧</div>
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">Bahasa Inggris (English)</div>
+              <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">Fruits, Numbers 1–20, School Objects, Family & Have/Has (20 Soal)</div>
             </div>
           </div>
         </div>
@@ -872,7 +924,7 @@
 
   <script>
     // =========================================================================
-    // BANK SOAL LENGKAP: PANCASILA (20) + B. INDONESIA (20) + MATEMATIKA (20) + PAIBP (20) + PJOK (20)
+    // BANK SOAL LENGKAP: 7 MATA PELAJARAN x 20 SOAL = 140 SOAL INTERAKTIF
     // =========================================================================
     const QUESTION_BANK = {
       pancasila: {
@@ -1608,6 +1660,300 @@
             explanation: "Gizi seimbang (karbohidrat, protein, sayur, buah, dan air putih) membantu pertumbuhan dan daya tahan tubuh anak."
           }
         ]
+      },
+
+      senirupa: {
+        title: "Seni Rupa",
+        icon: "🎨",
+        questions: [
+          {
+            id: "SR01",
+            question: "🎨 Warna pokok yang tidak dapat dihasilkan dari campuran warna lain disebut warna primer. Yang termasuk warna primer adalah ....",
+            options: ["Merah, kuning, dan biru", "Hijau, oranye, dan ungu", "Hitam, putih, dan abu-abu"],
+            answerIndex: 0,
+            explanation: "Tiga warna primer (warna dasar) dalam seni rupa adalah merah, kuning, dan biru."
+          },
+          {
+            id: "SR02",
+            question: "🟠 Jika cat warna MERAH dicampur dengan warna KUNING, maka akan menghasilkan warna sekunder yaitu ....",
+            options: ["Hijau", "Jingga (oranye)", "Ungu"],
+            answerIndex: 1,
+            explanation: "Campuran warna primer merah dan kuning menghasilkan warna jingga atau oranye."
+          },
+          {
+            id: "SR03",
+            question: "🟢 Pencampuran antara warna KUNING dan BIRU akan menghasilkan warna ....",
+            options: ["Hijau", "Cokelat", "Merah muda"],
+            answerIndex: 0,
+            explanation: "Kuning dicampur biru menghasilkan warna hijau."
+          },
+          {
+            id: "SR04",
+            question: "🟣 Warna UNGU diperoleh dari percampuran antara warna biru dan ....",
+            options: ["Kuning", "Merah", "Hijau"],
+            answerIndex: 1,
+            explanation: "Campuran warna biru dan merah menghasilkan warna ungu."
+          },
+          {
+            id: "SR05",
+            question: "〰️ Garis yang bentuknya berkelok-kelok seperti ombak laut atau sungai mengalir disebut garis ....",
+            options: ["Lurus tegak", "Lengkung / bergelombang", "Zig-zag patah"],
+            answerIndex: 1,
+            explanation: "Garis bergelombang memiliki bentuk meliuk seperti ombak air laut."
+          },
+          {
+            id: "SR06",
+            question: "⚡ Garis yang patah-patah tajam menyerupai bentuk petir atau gigi gergaji disebut garis ....",
+            options: ["Spiral", "Zig-zag", "Horizontal"],
+            answerIndex: 1,
+            explanation: "Garis zig-zag tersusun atas garis lurus yang berbelok tajam secara bergantian."
+          },
+          {
+            id: "SR07",
+            question: "🌀 Garis melingkar yang memutar semakin ke tengah seperti cangkang keong disebut garis ....",
+            options: ["Spiral", "Vertikal", "Diagonal"],
+            answerIndex: 0,
+            explanation: "Garis spiral berputar melingkar menyerupai obat nyamuk bakar atau cangkang siput."
+          },
+          {
+            id: "SR08",
+            question: "🔺 Bentuk yang memiliki sudut dan sisi teratur seperti persegi, segitiga, dan lingkaran disebut bentuk ....",
+            options: ["Organik (bebas)", "Geometris", "Abstrak"],
+            answerIndex: 1,
+            explanation: "Bentuk geometris adalah bentuk beraturan yang dapat diukur, seperti lingkaran, persegi, dan segitiga."
+          },
+          {
+            id: "SR09",
+            question: "🍃 Bentuk daun, awan, dan batu di alam yang lengkungannya bebas tidak beraturan termasuk bentuk ....",
+            options: ["Organik / nongeometris", "Kubus", "Segi enam"],
+            answerIndex: 0,
+            explanation: "Bentuk organik adalah bentuk alami yang bebas dan tidak terikat aturan ukur geometris."
+          },
+          {
+            id: "SR10",
+            question: "✋ Permukaan benda jika diraba ada yang terasa halus seperti kaca dan ada yang terasa kasar seperti kulit salak. Sifat permukaan benda tersebut disebut ....",
+            options: ["Tekstur", "Irama", "Proporsi"],
+            answerIndex: 0,
+            explanation: "Tekstur adalah nilai raba halus atau kasarnya permukaan suatu benda."
+          },
+          {
+            id: "SR11",
+            question: "✂️ Karya seni rupa dua dimensi yang dibuat dengan cara menempelkan potongan kertas, biji-bijian, atau daun kering pada pola gambar disebut ....",
+            options: ["Patung", "Kolase", "Anyaman"],
+            answerIndex: 1,
+            explanation: "Kolase adalah karya seni tempel menggunakan berbagai potongan bahan alam maupun kertas warna."
+          },
+          {
+            id: "SR12",
+            question: "🖍️ Alat gambar yang terbuat dari lilin berwarna, lembut saat digoreskan, dan cocok untuk teknik gradasi adalah ....",
+            options: ["Krayon (oil pastel)", "Spidol hitam", "Penggaris besi"],
+            answerIndex: 0,
+            explanation: "Krayon berbahan dasar lilin berwarna yang mudah dipadukan untuk mewarnai gambar."
+          },
+          {
+            id: "SR13",
+            question: "🖌️ Jika kita ingin melukis menggunakan cat air di atas kertas gambar, alat yang digunakan untuk menyapukan cat adalah ....",
+            options: ["Kuas lukis", "Gunting", "Penghapus karet"],
+            answerIndex: 0,
+            explanation: "Kuas lukis dipakai untuk mengambil dan menyapukan cat air ke bidang gambar."
+          },
+          {
+            id: "SR14",
+            question: "🖨️ Teknik mencetak gambar sederhana menggunakan bahan alam seperti pelepah pisang atau potongan belimbing yang dicelupkan ke cat disebut teknik ....",
+            options: ["Mencap / stempel", "Menganyam", "Memahat"],
+            answerIndex: 0,
+            explanation: "Mencap menggunakan penampang bahan alam (belimbing, pelepah pisang, daun) untuk menghasilkan bentuk cetakan."
+          },
+          {
+            id: "SR15",
+            question: "🏺 Karya seni rupa yang memiliki ukuran panjang, lebar, dan tinggi sehingga dapat dilihat dari segala arah disebut karya ....",
+            options: ["Dua dimensi", "Tiga dimensi", "Satu dimensi"],
+            answerIndex: 1,
+            explanation: "Karya tiga dimensi memiliki ruang/volume, contohnya patung tanah liat, vas bunga, dan mainan plastisin."
+          },
+          {
+            id: "SR16",
+            question: "🖼️ Lukisan pemandangan di dinding dan gambar di buku gambar termasuk karya seni rupa ....",
+            options: ["Dua dimensi", "Tiga dimensi", "Seni tari"],
+            answerIndex: 0,
+            explanation: "Karya dua dimensi hanya memiliki panjang dan lebar pada bidang datar."
+          },
+          {
+            id: "SR17",
+            question: "🧱 Bahan lunak buatan yang mudah dibentuk dengan tangan menjadi berbagai model hewan atau buah-buahan adalah ....",
+            options: ["Plastisin (lilin mainan)", "Batu marmer", "Kayu jati"],
+            answerIndex: 0,
+            explanation: "Plastisin bersifat lentur dan lunak sehingga aman dan mudah dibentuk oleh siswa kelas 2."
+          },
+          {
+            id: "SR18",
+            question: "📄 Seni melipat kertas dari Jepang yang dapat membentuk burung, perahu, atau katak tanpa menggunakan lem dan gunting disebut ....",
+            options: ["Origami", "Kolase", "Mozaik"],
+            answerIndex: 0,
+            explanation: "Origami adalah seni melipat kertas persegi menjadi berbagai bentuk yang menarik."
+          },
+          {
+            id: "SR19",
+            question: "🌺 Motif hias pada kain batik atau ukiran yang mengambil bentuk dari tumbuhan, bunga, dan dedaunan disebut motif ....",
+            options: ["Flora (tumbuhan)", "Fauna (hewan)", "Geometris"],
+            answerIndex: 0,
+            explanation: "Motif flora terinspirasi dari keindahan tumbuh-tumbuhan seperti bunga, daun, dan sulur."
+          },
+          {
+            id: "SR20",
+            question: "🦋 Sedangkan motif hias yang menggambar bentuk kupu-kupu, burung cenderawasih, atau ikan termasuk jenis motif ....",
+            options: ["Flora", "Fauna (hewan)", "Figuratif"],
+            answerIndex: 1,
+            explanation: "Motif fauna menampilkan beragam bentuk binatang yang digayakan menjadi hiasan indah."
+          }
+        ]
+      },
+
+      inggris: {
+        title: "Bahasa Inggris (English)",
+        icon: "🇬🇧",
+        questions: [
+          {
+            id: "EN01",
+            question: "🍌 What fruit is yellow and monkeys like to eat it? It is a ....",
+            options: ["Banana", "Apple", "Grape"],
+            answerIndex: 0,
+            explanation: "'Banana' artinya pisang, berwarna kuning dan menjadi makanan kesukaan monyet."
+          },
+          {
+            id: "EN02",
+            question: "🍉 Bahasa Inggris dari buah 'semangka' adalah ....",
+            options: ["Pineapple", "Watermelon", "Strawberry"],
+            answerIndex: 1,
+            explanation: "'Watermelon' berarti semangka, 'Pineapple' nanas, dan 'Strawberry' stroberi."
+          },
+          {
+            id: "EN03",
+            question: "❤️ 'I like mango.' Arti kalimat bahasa Inggris tersebut dalam bahasa Indonesia adalah ....",
+            options: ["Saya tidak suka mangga.", "Saya suka mangga.", "Saya membeli jeruk."],
+            answerIndex: 1,
+            explanation: "'I like' artinya 'Saya suka', dan 'mango' artinya 'mangga'."
+          },
+          {
+            id: "EN04",
+            question: "🙅‍♂️ Sinta does not like durian. Bentuk kalimat yang benar adalah: 'Sinta .... like durian.'",
+            options: ["do not", "does not", "is not"],
+            answerIndex: 1,
+            explanation: "Untuk subjek tunggal nama orang (Sinta / she / he), kata bantu negatifnya adalah 'does not' (doesn't)."
+          },
+          {
+            id: "EN05",
+            question: "🔢 What number comes after eleven (11)? It is ....",
+            options: ["Ten (10)", "Twelve (12)", "Twenty (20)"],
+            answerIndex: 1,
+            explanation: "Setelah angka eleven (11) adalah twelve (12)."
+          },
+          {
+            id: "EN06",
+            question: "🧮 Ten plus five equals .... (10 + 5 = ....)",
+            options: ["Fourteen (14)", "Fifteen (15)", "Sixteen (16)"],
+            answerIndex: 1,
+            explanation: "10 (ten) + 5 (five) = 15 (fifteen)."
+          },
+          {
+            id: "EN07",
+            question: "2️⃣0️⃣ Bahasa Inggris dari bilangan 'dua puluh' (20) adalah ....",
+            options: ["Twelve", "Twenty", "Two"],
+            answerIndex: 1,
+            explanation: "'Twenty' adalah 20, sedangkan 'Twelve' adalah 12."
+          },
+          {
+            id: "EN08",
+            question: "✏️ Benda yang kita gunakan untuk menulis di buku tulis adalah 'pencil'. Sedangkan penghapus dalam bahasa Inggris disebut ....",
+            options: ["Ruler", "Eraser", "Bag"],
+            answerIndex: 1,
+            explanation: "'Eraser' artinya penghapus, 'Ruler' penggaris, dan 'Bag' tas."
+          },
+          {
+            id: "EN09",
+            question: "📏 Bahasa Inggris dari 'penggaris' adalah ....",
+            options: ["Book", "Ruler", "Chair"],
+            answerIndex: 1,
+            explanation: "'Ruler' berarti penggaris."
+          },
+          {
+            id: "EN10",
+            question: "📚 'There are three .... on the table.' (Ada tiga buku di atas meja). Kata yang tepat adalah ....",
+            options: ["book", "books", "a book"],
+            answerIndex: 1,
+            explanation: "Karena jumlahnya lebih dari satu (three = 3), kata benda 'book' ditambah akhiran -s menjadi 'books'."
+          },
+          {
+            id: "EN11",
+            question: "📍 Look at the picture: 🐱📦 The cat is .... the box. (Kucing berada di DALAM kotak).",
+            options: ["in", "on", "under"],
+            answerIndex: 0,
+            explanation: "'In' artinya di dalam, 'on' di atas menempel, dan 'under' di bawah."
+          },
+          {
+            id: "EN12",
+            question: "🪑 'The ball is under the chair.' Arti kata 'under' pada kalimat tersebut adalah ....",
+            options: ["Di atas", "Di dalam", "Di bawah"],
+            answerIndex: 2,
+            explanation: "'Under' berarti di bawah. Jadi bola berada di bawah kursi."
+          },
+          {
+            id: "EN13",
+            question: "☀️ Saat bertemu ibu guru pada pagi hari di gerbang sekolah, ucapan salam yang tepat adalah ....",
+            options: ["Good morning, Teacher!", "Good night, Teacher!", "Good evening, Teacher!"],
+            answerIndex: 0,
+            explanation: "'Good morning' diucapkan untuk menyapa pada pagi hari."
+          },
+          {
+            id: "EN14",
+            question: "👋 Teacher: 'How are you today?' — Student: '....'",
+            options: ["I am fine, thank you.", "My name is Edo.", "I am eight years old."],
+            answerIndex: 0,
+            explanation: "'How are you today?' menanyakan kabar, dijawab dengan 'I am fine, thank you.' (Saya baik, terima kasih)."
+          },
+          {
+            id: "EN15",
+            question: "👨‍👩‍👧‍👦 'She is my mother.' Arti kata 'mother' adalah ....",
+            options: ["Ayah", "Ibu", "Nenek"],
+            answerIndex: 1,
+            explanation: "'Mother' artinya ibu, 'Father' artinya ayah, dan 'Grandmother' artinya nenek."
+          },
+          {
+            id: "EN16",
+            question: "👦 'He is my ....' (Dia adalah saudara laki-lakiku).",
+            options: ["sister", "brother", "aunt"],
+            answerIndex: 1,
+            explanation: "'Brother' artinya saudara laki-laki (kakak/adik laki-laki), sedangkan 'sister' saudara perempuan."
+          },
+          {
+            id: "EN17",
+            question: "🧒 Penggunaan kata ganti orang yang tepat untuk anak perempuan (Siti) adalah ....",
+            options: ["He", "She", "It"],
+            answerIndex: 1,
+            explanation: "'She' digunakan untuk dia (perempuan), sedangkan 'He' untuk dia (laki-laki)."
+          },
+          {
+            id: "EN18",
+            question: "🎒 'I .... a new blue bag.' (Saya mempunyai sebuah tas biru baru). Kata yang tepat adalah ....",
+            options: ["have", "has", "am"],
+            answerIndex: 0,
+            explanation: "Subjek 'I' (saya) berpasangan dengan kata kerja 'have' (mempunyai)."
+          },
+          {
+            id: "EN19",
+            question: "🐕 'Beni .... two cute rabbits.' (Beni mempunyai dua kelinci lucu). Kata yang tepat adalah ....",
+            options: ["have", "has", "are"],
+            answerIndex: 1,
+            explanation: "Untuk subjek tunggal nama orang (Beni / He / She), kata yang digunakan adalah 'has'."
+          },
+          {
+            id: "EN20",
+            question: "🐘 An elephant is very ...., while an ant is very small. (Gajah sangat besar, sedangkan semut sangat kecil).",
+            options: ["big", "short", "thin"],
+            answerIndex: 0,
+            explanation: "'Big' artinya besar, lawan kata dari 'small' (kecil)."
+          }
+        ]
       }
     };
 
@@ -1630,6 +1976,38 @@
     };
 
     const LETTERS = ["A", "B", "C"];
+
+    // =========================================================================
+    // DIALOG KUSTOM (PENGGANTI ALERT & CONFIRM)
+    // =========================================================================
+    function showCustomAlert(message, icon = "ℹ️") {
+      const modal = document.getElementById("customModal");
+      document.getElementById("modalIcon").textContent = icon;
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalActions").innerHTML = `
+        <button type="button" class="btn-primary" style="padding:10px 24px; font-size:1rem;" onclick="closeCustomModal()">OK</button>
+      `;
+      modal.classList.add("show");
+    }
+
+    function showCustomConfirm(message, onConfirmCallback) {
+      const modal = document.getElementById("customModal");
+      document.getElementById("modalIcon").textContent = "⚠️";
+      document.getElementById("modalMessage").textContent = message;
+      document.getElementById("modalActions").innerHTML = `
+        <button type="button" class="btn-outline" style="padding:10px 16px;" onclick="closeCustomModal()">Batal</button>
+        <button type="button" class="btn-primary" style="padding:10px 16px; font-size:0.95rem; background:linear-gradient(180deg,#EF4444,#DC2626); border-bottom-color:#991B1B;" id="btnConfirmYes">Ya, Hapus</button>
+      `;
+      document.getElementById("btnConfirmYes").onclick = () => {
+        closeCustomModal();
+        onConfirmCallback();
+      };
+      modal.classList.add("show");
+    }
+
+    function closeCustomModal() {
+      document.getElementById("customModal").classList.remove("show");
+    }
 
     // =========================================================================
     // AUDIO & SPEECH SYNTHESIS (RAMAH ANAK)
@@ -1698,8 +2076,8 @@
       const cleanQ = qObj.question.replace(/[\u{1F300}-\u{1FAFF}]/gu, "").replace(/\.\.\.\./g, "titik-titik");
       const text = `${cleanQ}. Pilihan A: ${qObj.options[0]}. Pilihan B: ${qObj.options[1]}. Pilihan C: ${qObj.options[2]}.`;
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "id-ID";
-      utter.rate = 0.95;
+      utter.lang = state.subject === "inggris" ? "en-US" : "id-ID";
+      utter.rate = 0.92;
       window.speechSynthesis.speak(utter);
     }
 
@@ -1732,6 +2110,8 @@
       document.getElementById("subMatematika").classList.toggle("selected", subject === "matematika");
       document.getElementById("subPaibp").classList.toggle("selected", subject === "paibp");
       document.getElementById("subPjok").classList.toggle("selected", subject === "pjok");
+      document.getElementById("subSenirupa").classList.toggle("selected", subject === "senirupa");
+      document.getElementById("subInggris").classList.toggle("selected", subject === "inggris");
       playTone(520, 0.08);
     }
 
@@ -2016,7 +2396,7 @@
     function exportCSV() {
       const records = getRecords();
       if (records.length === 0) {
-        alert("Belum ada data nilai siswa untuk diunduh.");
+        showCustomAlert("Belum ada data nilai siswa untuk diunduh.", "📂");
         return;
       }
 
@@ -2037,10 +2417,10 @@
     }
 
     function clearTeacherRecords() {
-      if (confirm("Yakin ingin menghapus seluruh riwayat nilai siswa di perangkat ini?")) {
+      showCustomConfirm("Yakin ingin menghapus seluruh riwayat nilai siswa di perangkat ini?", () => {
         localStorage.removeItem(STORAGE_KEY);
         renderTeacherTable();
-      }
+      });
     }
 
     // =========================================================================
